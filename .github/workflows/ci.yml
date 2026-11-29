@@ -341,7 +341,8 @@ jobs:
           import tests.test_occluded_connection_qgis as occluded_suite
           import tests.test_trace_preset_qgis as preset_suite
           import tests.test_contour_elevation_hint_qgis as elevation_hint_suite
-          if not preset_suite.HAS_QGIS or not elevation_hint_suite.HAS_QGIS:
+          import tests.test_benchmark_review_kit_qgis as review_kit_suite
+          if not preset_suite.HAS_QGIS or not elevation_hint_suite.HAS_QGIS or not review_kit_suite.HAS_QGIS:
               raise SystemExit("QGIS bindings were skipped in the preset suites")
           if not dem_pipeline_suite.HAS_QGIS or not main_ui_suite.HAS_QGIS:
               raise SystemExit("QGIS bindings/API imports were skipped in the UI/DEM job")
@@ -365,3 +366,4 @@ jobs:
           python3 -m unittest tests.test_annotation_ui_qgis -v
           python3 -m unittest tests.test_trace_preset_qgis -v
           python3 -m unittest tests.test_contour_elevation_hint_qgis -v
+          python3 -m unittest tests.test_benchmark_review_kit_qgis -v

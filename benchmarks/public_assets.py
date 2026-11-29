@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import json
 import math
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Collection, Mapping, Sequence
 
 from .geometry import CenterlineArtifact, CenterlinePath, load_centerline_artifact
 from .public_dataset import (
@@ -154,8 +154,14 @@ def _prompted_open_reference_path(
 
 def verify_public_dataset_assets(
     path: str | Path,
+    *,
+    sheet_ids: Collection[str] | None = None,
 ) -> PublicAssetVerificationReport:
-    """Verify every locally staged sheet without performing network I/O."""
+    """Verify locally staged sheets without performing network I/O.
+
+    ``sheet_ids`` limits the pixel and reference checks to those sheets; the
+    structural validation of the whole plan always runs.
+    """
 
     plan_path = Path(path).resolve()
     # This verifies every path/hash and all structural constraints before the
@@ -168,6 +174,8 @@ def verify_public_dataset_assets(
     draft_reference_count = 0
 
     for sheet_index, sheet in enumerate(payload["sheets"]):
+        if sheet_ids is not None and sheet["id"] not in sheet_ids:
+            continue
         source_value = sheet["source"]["source_raster"]
         staged_crops = [
             (crop_index, crop)
