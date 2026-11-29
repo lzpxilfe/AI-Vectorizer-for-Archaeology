@@ -519,14 +519,18 @@ def export_kit(
 
 
 def _qgis_enum(owner: Any, legacy: str, scoped: str, member: str) -> Any:
-    """Return a QGIS 3 enum alias, or its scoped QGIS 4 equivalent."""
+    """Return the scoped ``Qgis`` enum member, or the older class alias.
 
-    value = getattr(owner, legacy, None)
-    if value is None:
-        from qgis.core import Qgis
+    The scoped enum is tried first: in recent QGIS some class aliases point at
+    a different enum with the same member name (``OverPoint``).
+    """
 
-        value = getattr(getattr(Qgis, scoped), member)
-    return value
+    from qgis.core import Qgis
+
+    scope = getattr(Qgis, scoped, None)
+    if scope is not None and hasattr(scope, member):
+        return getattr(scope, member)
+    return getattr(owner, legacy)
 
 
 def _qgis_available() -> bool:
