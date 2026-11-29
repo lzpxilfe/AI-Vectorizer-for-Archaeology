@@ -10,8 +10,10 @@
 
 - 버전: plugin metadata와 citation을 `0.1.9`로 맞추고 `experimental=True`를 유지한다.
 - 공개 상태: QGIS 저장소에 게시·승인되었다(아래 QGIS publication). `CITATION.cff`의
-  공개일은 업로드 시각(UTC) 기준 2026-11-26이다. Zenodo 버전 DOI가 생길 때까지 concept
-  DOI를 쓴다.
+  공개일은 업로드 시각(UTC) 기준 2026-11-26이다. GitHub Release
+  [`v0.1.9`](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/releases/tag/v0.1.9)
+  (2026-11-29, tag `dca7919`)로 Zenodo 버전 DOI
+  [`10.5281/zenodo.24649179`](https://doi.org/10.5281/zenodo.24649179)이 발급되었다.
 - 정확도·속도: 사람 검수 Holdout 및 사용자 작업 시간 개선을 주장하지 않는다. 지도
   시리즈별 기본 제공 프리셋은 넣지 않았다. 검수된 calibration 도엽에서 확인한 뒤에만
   추가한다.
