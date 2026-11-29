@@ -1,0 +1,170 @@
+{
+  "schema_version": "archaeotrace-centerline/1",
+  "coordinate_space": "pixel_xy",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "paths": [
+    {
+      "id": "draft-dense-parallel",
+      "closed": false,
+      "points": [
+        [
+          372.5,
+          221.8
+        ],
+        [
+          371.2,
+          224.5
+        ],
+        [
+          369.9,
+          227.2
+        ],
+        [
+          369.0,
+          230.1
+        ],
+        [
+          368.4,
+          233.0
+        ],
+        [
+          367.9,
+          236.0
+        ],
+        [
+          367.2,
+          238.9
+        ],
+        [
+          366.3,
+          241.8
+        ],
+        [
+          366.0,
+          244.8
+        ],
+        [
+          365.5,
+          247.7
+        ],
+        [
+          364.5,
+          250.6
+        ],
+        [
+          364.0,
+          253.5
+        ],
+        [
+          363.8,
+          256.5
+        ],
+        [
+          363.3,
+          259.5
+        ],
+        [
+          363.0,
+          262.5
+        ],
+        [
+          363.0,
+          265.5
+        ],
+        [
+          362.8,
+          268.5
+        ],
+        [
+          362.3,
+          271.4
+        ],
+        [
+          361.5,
+          274.4
+        ],
+        [
+          360.8,
+          277.3
+        ],
+        [
+          360.2,
+          280.2
+        ],
+        [
+          359.7,
+          283.2
+        ],
+        [
+          358.8,
+          286.0
+        ],
+        [
+          357.5,
+          288.8
+        ],
+        [
+          356.0,
+          291.4
+        ],
+        [
+          354.4,
+          293.9
+        ],
+        [
+          352.6,
+          296.3
+        ],
+        [
+          350.8,
+          298.7
+        ],
+        [
+          348.9,
+          301.0
+        ],
+        [
+          346.8,
+          303.2
+        ],
+        [
+          344.7,
+          305.3
+        ],
+        [
+          342.5,
+          307.5
+        ],
+        [
+          340.4,
+          309.6
+        ],
+        [
+          338.2,
+          311.6
+        ],
+        [
+          335.8,
+          313.5
+        ],
+        [
+          333.4,
+          315.2
+        ],
+        [
+          330.8,
+          316.7
+        ]
+      ]
+    }
+  ],
+  "metadata": {
+    "annotation_status": "draft_unreviewed",
+    "authoring_method": "draft: waypoints picked by eye on enlarged views of the immutable source crop, joined by a minimum-cost path over a colour mask of the target ink (black grid, black text and red overprint excluded unless the mask is named for them), smoothed and resampled every 3 px; stretches hidden under labels are straight joins; rebuild with drafting/draft_references.py and drafting/waypoints.json; no ArchaeoTrace tracing code was run",
+    "target_description": "one contour among closely spaced parallel contours (4-8 px apart) on the slope east of the 61 grid line, curving west toward a trail",
+    "publication_use": "forbidden until independent review and adjudication"
+  }
+}

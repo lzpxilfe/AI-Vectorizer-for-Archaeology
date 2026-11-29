@@ -1,0 +1,33 @@
+{
+  "schema": "archaeotrace-usgs-selection-constraints/1",
+  "fixed_on": "2026-11-29",
+  "note": "Fixed before any candidate was listed or viewed. Visual checks are applied to candidates in seeded order; the first that passes is taken. States must differ across the three slots and from Colorado (cal-01).",
+  "seed": "archaeotrace-public-8x6-v1",
+  "excluded_states": ["CO", "AK", "HI", "AS", "FM", "GU", "MP", "PR", "PW", "VI", "ON", "QC"],
+  "slots": {
+    "cal-02": {
+      "issue_6_constraint": "1:24,000 sheet from 1940-1970 with woodland tint and dense contours",
+      "scales": [24000],
+      "year_min": 1940,
+      "year_max": 1970,
+      "max_bytes": 120000000,
+      "visual_check": "green woodland tint and closely spaced contours in a part of the sheet; straight section, grid or survey lines present; legible contours (not a featureless plain)"
+    },
+    "hold-01": {
+      "issue_6_constraint": "1:62,500 sheet from before 1910 with brown contours in steep terrain",
+      "scales": [62500],
+      "year_min": 1880,
+      "year_max": 1909,
+      "max_bytes": 120000000,
+      "visual_check": "brown contours with steep, closely spaced terrain in a part of the sheet; blue water lines present"
+    },
+    "hold-02": {
+      "issue_6_constraint": "scan with visible stains, folds or fading",
+      "scales": [24000, 31680, 48000, 62500, 125000],
+      "year_min": 1880,
+      "year_max": 1970,
+      "max_bytes": 120000000,
+      "visual_check": "visible stain, fold line or fading crossing contours; straight grid, section or survey lines present; contours present"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+ArchaeoTrace public benchmark rights and provenance snapshot
+============================================================
+
+Snapshot date: 2026-11-29 (Asia/Seoul)
+Dataset slot: hold-04
+Origin group: korea_rights_cleared
+
+Selected item
+-------------
+
+Title: Korea 1:50,000, Osan-ni, Series L751, Sheet 6625 III, 1951
+Printing: Army Map Service (TV), Corps of Engineers, U.S. Army
+Repository: ANU Open Research, collection "KOR02 1:50 000 (L751)"
+Handle: http://hdl.handle.net/1885/195377
+Repository rights field (dc.rights): Copyright Expired
+Repository access field: Open Access
+
+The item record was read from the repository's public DSpace REST API
+(/server/api/pid/find?id=hdl:1885/195377) on the snapshot date.
+
+Original preservation file
+--------------------------
+
+Download URL:
+https://dspace-prod.anu.edu.au/server/api/core/bitstreams/305ebe72-d82a-457c-9bdd-f6f65e48a145/content
+
+- Format: uncompressed TIFF, RGB, 300 dpi
+- Pixel dimensions: 6584 x 6126
+- Bytes: 121024848
+- MD5 (matches the repository checksum): b8afa0c105332e6cde0aebf8df61903b
+- SHA-256: 7c542bc26b2c83407c79ce705f528a42c9fccefa6283836e5bbff2dd4fd1058c
+
+Stored source raster
+--------------------
+
+The full TIFF is too large to keep in this repository, so the stored source
+raster is a lossless PNG window of the original that contains all six crops.
+
+- Stored file: sources/ams-l751-osan-ni-6625iii-1951-window.png
+- Window in original pixels: x=2900, y=1900, width=2462, height=1552
+- Window SHA-256: 0d417286a2351afbf69c0946e332f9aae7073594f3f6f451e6ceb71faa7707c2
+- Pixels: identical to the original window (checked by decoding both)
+
+Crop coordinates in the plan are relative to this window. Adding the window
+origin gives the position in the original TIFF:
+
+- hold-04-crop-01 (faded_or_broken): original x=2900, y=2940; window x=0, y=1040; 512 x 512
+- hold-04-crop-02 (colored_line): original x=2900, y=1900; window x=0, y=0; 512 x 512
+- hold-04-crop-03 (text_or_number_crossing): original x=3940, y=1900; window x=1040, y=0; 512 x 512
+- hold-04-crop-04 (dense_parallel): original x=3940, y=2420; window x=1040, y=520; 512 x 512
+- hold-04-crop-05 (stain_fold_bleed): original x=3420, y=1900; window x=520, y=0; 512 x 512
+- hold-04-crop-06 (straight_grid_distractor): original x=4850, y=2200; window x=1950, y=300; 512 x 512
+
+To rebuild the window, download the original, check its MD5 or SHA-256 above,
+and crop the stated rectangle without resampling.
+
+Rights evidence
+---------------
+
+The repository records this item as "Copyright Expired" and "Open Access".
+The 1951 sheet was compiled and printed by the U.S. Army (Army Map Service (TV), Corps of Engineers, U.S. Army),
+so it is also a work of the United States Government, which is not protected
+by copyright in the United States (17 U.S.C. 105).
+
+Recorded rights status: public_domain
+Recorded license label: Public domain (copyright expired; U.S. Government work)
+
+Scope and review warning
+------------------------
+
+This snapshot records the evidence for this exact item only. This sheet is in
+the frozen holdout split. The six ordered centerlines stored for hold-04 are
+drafts; they have not passed independent review or adjudication and must not
+be used to publish benchmark rankings.

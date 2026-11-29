@@ -1,0 +1,110 @@
+{
+  "schema_version": "archaeotrace-centerline/1",
+  "coordinate_space": "pixel_xy",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "paths": [
+    {
+      "id": "draft-straight-grid-distractor",
+      "closed": false,
+      "points": [
+        [
+          282.8,
+          255.3
+        ],
+        [
+          285.5,
+          256.7
+        ],
+        [
+          288.0,
+          258.5
+        ],
+        [
+          290.4,
+          260.4
+        ],
+        [
+          292.7,
+          262.4
+        ],
+        [
+          295.1,
+          264.3
+        ],
+        [
+          297.4,
+          266.4
+        ],
+        [
+          299.6,
+          268.5
+        ],
+        [
+          301.8,
+          270.7
+        ],
+        [
+          304.1,
+          272.7
+        ],
+        [
+          306.5,
+          274.6
+        ],
+        [
+          308.9,
+          276.5
+        ],
+        [
+          311.6,
+          278.0
+        ],
+        [
+          314.3,
+          279.3
+        ],
+        [
+          317.1,
+          280.6
+        ],
+        [
+          320.0,
+          281.6
+        ],
+        [
+          323.1,
+          282.0
+        ],
+        [
+          326.1,
+          282.0
+        ],
+        [
+          329.2,
+          282.1
+        ],
+        [
+          332.2,
+          282.7
+        ],
+        [
+          335.2,
+          283.2
+        ],
+        [
+          338.2,
+          283.9
+        ]
+      ]
+    }
+  ],
+  "metadata": {
+    "annotation_status": "draft_unreviewed",
+    "authoring_method": "draft: waypoints picked by eye on enlarged views of the immutable source crop, joined by a minimum-cost path over a colour mask of the target ink (black grid, black text and red overprint excluded unless the mask is named for them), smoothed and resampled every 3 px; stretches hidden under labels are straight joins; rebuild with drafting/draft_references.py and drafting/waypoints.json; no ArchaeoTrace tracing code was run",
+    "target_description": "a contour that slants down to a horizontal black grid line south of the 257 m summit and runs 3-5 px above it, beside the vertical grid line it also approaches",
+    "publication_use": "forbidden until independent review and adjudication"
+  }
+}

@@ -173,14 +173,21 @@ class PublicDatasetPlanTests(unittest.TestCase):
         self.assertFalse(report.materialized)
         self.assertFalse(report.publication_ranking_eligible)
 
-    def test_korean_calibration_sheets_are_staged_as_public_domain_ams_windows(self):
+    def test_korean_sheets_are_staged_as_public_domain_ams_windows(self):
         payload = _checked_in_payload()
         sheets = {sheet["id"]: sheet for sheet in payload["sheets"]}
-        expected_handles = {"cal-03": "1885/195376", "cal-04": "1885/195374"}
+        expected_handles = {
+            "cal-03": "1885/195376",
+            "cal-04": "1885/195374",
+            "hold-03": "1885/195378",
+            "hold-04": "1885/195377",
+        }
         for sheet_id, handle in expected_handles.items():
             sheet = sheets[sheet_id]
             source = sheet["source"]
-            self.assertEqual(sheet["split"], "calibration")
+            self.assertEqual(
+                sheet["split"], "calibration" if sheet_id.startswith("cal") else "holdout"
+            )
             self.assertEqual(sheet["origin_group"], "korea_rights_cleared")
             self.assertEqual(source["rights_status"], "public_domain")
             self.assertEqual(
@@ -206,12 +213,52 @@ class PublicDatasetPlanTests(unittest.TestCase):
                 self.assertEqual(reference["metadata"]["annotation_status"], "draft_unreviewed")
                 self.assertIn("no ArchaeoTrace tracing code", reference["metadata"]["authoring_method"])
 
+    def test_seeded_usgs_sheets_match_the_recorded_selection(self):
+        payload = _checked_in_payload()
+        sheets = {sheet["id"]: sheet for sheet in payload["sheets"]}
+        selection_dir = TEMPLATE.parent / "selection"
+        selection = json.loads((selection_dir / "usgs-selection.json").read_text(encoding="utf-8"))
+        constraints = json.loads(
+            (selection_dir / "usgs-constraints.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(set(selection["slots"]), set(constraints["slots"]))
+        states = set()
+        for slot, record in selection["slots"].items():
+            sheet = sheets[slot]
+            source = sheet["source"]
+            chosen = record["selected"]
+            accepted = [c for c in record["inspected"] if c["verdict"] == "accepted"]
+            self.assertEqual([c["key"] for c in accepted], [chosen["key"]])
+            self.assertEqual(record["inspected"][-1]["key"], chosen["key"])
+            self.assertEqual(
+                [c["rank"] for c in record["inspected"]],
+                list(range(1, len(record["inspected"]) + 1)),
+            )
+            self.assertEqual(sheet["origin_group"], "usgs_htmc")
+            self.assertEqual(source["rights_status"], "public_domain")
+            self.assertEqual(
+                source["provenance_id"],
+                {"authority": "usgs.gov", "namespace": "htmc-scan", "value": chosen["htmc_scan"]},
+            )
+            self.assertTrue(source["source_url"].endswith(chosen["key"].split("/")[1].replace(" ", "%20")))
+            self.assertEqual("../" + source["source_raster"], chosen["stored_as"])
+            state = chosen["key"][:2]
+            self.assertNotIn(state, constraints["excluded_states"])
+            states.add(state)
+            rule = constraints["slots"][slot]
+            year, scale = (int(v) for v in chosen["key"].rsplit("_", 3)[1:3])
+            self.assertIn(scale, rule["scales"])
+            self.assertTrue(rule["year_min"] <= year <= rule["year_max"])
+            for crop in sheet["crops"]:
+                self.assertEqual(crop["annotation"]["review_status"], "unreviewed")
+        self.assertEqual(len(states), 3)
+
     @unittest.skipIf(PillowImage is None, "Pillow is not installed")
     def test_checked_in_crops_are_exact_source_pixels(self):
         report = verify_public_dataset_assets(TEMPLATE)
-        self.assertEqual(report.staged_sheet_count, 3)
-        self.assertEqual(report.verified_crop_count, 18)
-        self.assertEqual(report.draft_reference_count, 18)
+        self.assertEqual(report.staged_sheet_count, 8)
+        self.assertEqual(report.verified_crop_count, 48)
+        self.assertEqual(report.draft_reference_count, 48)
 
     @unittest.skipIf(PillowImage is None, "Pillow is not installed")
     def test_lossless_crop_verifier_rejects_pixel_substitution(self):

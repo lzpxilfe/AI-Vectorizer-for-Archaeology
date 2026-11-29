@@ -406,32 +406,78 @@ The companion
 [`public-dataset-plan-v1.schema.json`](schemas/public-dataset-plan-v1.schema.json)
 documents the JSON shape. `validate_public_dataset_plan()` additionally checks
 the distribution and leakage constraints JSON Schema cannot express. It never
-downloads anything. Three calibration sheets are staged locally, each with
-its rights/provenance snapshot, six exact lossless source crops, prompt-v2
-records and ordered-reference drafts hash-bound in the plan:
+downloads anything. All eight sheets are staged locally, each with its
+rights/provenance snapshot, six exact lossless source crops, prompt-v2 records
+and ordered-reference drafts hash-bound in the plan:
 
-- `cal-01`: the official USGS HTMC East Denver, Colorado 1890 GeoTIFF.
-- `cal-03` and `cal-04`: U.S. Army Map Service Korea 1:50,000 sheets (Series
-  L751) Uijongbu 6627 III and Chip'o-ri 6628 II, 1951, from the ANU Open
-  Research repository, whose item records state "Copyright Expired" and "Open
-  Access". The original 300 dpi TIFFs are 111-121 MB, so each stored source
-  raster is a lossless PNG window of the original containing all six crops.
-  The rights snapshot records the original's size, MD5 and SHA-256 and the
-  window rectangle, so the window can be rebuilt from the repository file.
+| Slot | Split | Source | Stored source raster |
+| --- | --- | --- | --- |
+| `cal-01` | calibration | USGS HTMC East Denver, Colorado, 1890, 1:125,000 | original GeoTIFF |
+| `cal-02` | calibration | USGS HTMC Broad Brook, Connecticut, 1953, 1:24,000 (scan 330484) | original GeoTIFF |
+| `cal-03` | calibration | AMS L751 Uijongbu 6627 III, 1951 (ANU `1885/195376`) | lossless PNG window |
+| `cal-04` | calibration | AMS L751 Chip'o-ri 6628 II, 1951 (ANU `1885/195374`) | lossless PNG window |
+| `hold-01` | holdout | USGS HTMC Thirteenth Lake, New York, 1898, 1:62,500 (scan 140006) | original GeoTIFF |
+| `hold-02` | holdout | USGS HTMC Fort Bliss, Texas, 1945, 1:62,500 (scan 108210) | original GeoTIFF |
+| `hold-03` | holdout | AMS L751 Yongdam 6621 I, 1951 (ANU `1885/195378`) | lossless PNG window |
+| `hold-04` | holdout | AMS L751 Osan-ni 6625 III, 1951 (ANU `1885/195377`) | lossless PNG window |
 
-The Korean drafts start from waypoints picked by eye on enlarged views of
-each crop. [`drafting/draft_references.py`](data/public-8x6-template/drafting/draft_references.py)
-joins them with a minimum-cost path over a colour mask of the target ink
-(black grid, black text and red overprint excluded), so each line sits on the
-printed ink; stretches hidden under labels are straight joins, and the
+The U.S. Army Map Service Korea 1:50,000 sheets come from the ANU Open
+Research repository, whose item records state "Copyright Expired" and "Open
+Access". Their original 300 dpi TIFFs are over 100 MB, so each stored source
+raster is a lossless PNG window of the original containing all six crops. The
+rights snapshot records the original's size, MD5 and SHA-256 and the window
+rectangle, so the window can be rebuilt from the repository file. The USGS
+GeoTIFFs are stored byte for byte; their snapshots record the object URL,
+size, ETag and SHA-256.
+
+The three USGS sheets after `cal-01` were chosen by a seeded procedure. The
+filename constraints for each slot, taken from
+[#6](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/issues/6), were
+fixed in [`selection/usgs-constraints.json`](data/public-8x6-template/selection/usgs-constraints.json)
+before any candidate was viewed. [`selection/select_usgs.py`](data/public-8x6-template/selection/select_usgs.py)
+orders the matching objects of the public HTMC bucket by
+`sha256(seed:slot:key)`; candidates were inspected in that order and the first
+to pass the slot's visual check was taken.
+[`selection/usgs-selection.json`](data/public-8x6-template/selection/usgs-selection.json)
+lists every inspected candidate with its verdict and reason, and the bucket
+listing used is kept as `selection/htmc-listing-2026-11-29.tsv.gz`, so the
+order can be reproduced offline:
+
+```bash
+cd benchmarks/data/public-8x6-template/selection
+python3 select_usgs.py order htmc-listing-2026-11-29.tsv.gz 4
+```
+
+Crop positions inside a selected sheet were chosen by eye so that each crop
+holds a line of its assigned stratum; that step is not seeded.
+
+The drafts (all except `cal-01`, which was drafted earlier by hand) start from
+waypoints picked by eye on enlarged views of each crop.
+[`drafting/draft_references.py`](data/public-8x6-template/drafting/draft_references.py)
+joins them with a minimum-cost path over a colour mask of the target ink, so
+each line sits on the printed ink. Masks exist for brown, faint brown, olive,
+brown over woodland tint, brown under a red overprint, blue, pale blue, thin
+blue, double-line water, black line work, and any line darker than its local
+background; black grid, black text and red overprint are never part of a
+brown or blue mask. Stretches hidden under labels are straight joins, and the
 waypoints are kept in `drafting/waypoints.json`. No ArchaeoTrace tracing code
 was run. Because the joins are minimum-cost paths, the drafts share an
 assumption with Live-Wire style tracers, which is one more reason they need
 independent review before any ranking. All reference drafts deliberately remain
-`unreviewed`/`pending`, and the other five source slots are unresolved
-([#6](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/issues/6)).
-The whole plan therefore still reports `materialized=false` and
-`publication_ranking_eligible=false`.
+`unreviewed`/`pending`, so the whole plan still reports `materialized=false`
+and `publication_ranking_eligible=false`. Review and adjudication are tracked
+in [#6](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/issues/6).
+
+Review and adjudication go through per-sheet QGIS kits
+([guide](../docs/BENCHMARK_REVIEW.md)). `python3 -m benchmarks.review_kit
+export PLAN SHEET review OUT_DIR` writes a GeoPackage with the six lines in
+sheet pixel coordinates, the crop PNGs with world files and, when the QGIS
+Python bindings are available, a ready-styled `.qgz` project whose edit form
+leaves only that stage's fields editable. `python3 -m benchmarks.review_kit
+import PLAN KIT.gpkg` writes the returned lines, prompt endpoints, annotation
+fields and hashes back, appends to `review-log/<sheet>.json`, and keeps the
+change only if the plan validator and the sheet's asset checks pass again.
+The import needs only the standard library.
 
 With Pillow installed, verify that every staged PNG is pixel-for-pixel equal
 to its declared source-raster rectangle and that each draft reference runs from

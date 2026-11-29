@@ -10,8 +10,14 @@ A person picked waypoints by eye on enlarged views of each immutable crop
 minimum-cost path over a colour mask of the target ink, so the line sits on
 the printed ink instead of on straight segments between clicks:
 
-* ``brown``/``faint`` follow contour ink, ``blue`` stream ink, ``grey`` black
-  line work and ``water`` the filled double-line river band (centre favoured).
+* ``brown``/``faint`` follow contour ink, ``blue``/``thinblue`` stream ink
+  (``thinblue`` for pale single-line streams, ``paleblue`` for blue lines
+  on yellowed paper), ``olive`` for the olive-brown contours of early USGS sheets, ``warm`` brown that runs under a
+  pale red overprint, ``grey`` black line work and
+  ``water`` the filled double-line river band (centre favoured), and
+  ``tinted`` brown printed over green woodland tint, ``ridge`` any line
+  darker than its local background (black and red excluded). Names joined with ``+``
+  use the union of their masks.
   Black grid lines, black text and the red overprint are never in a brown or
   blue mask.
 * A waypoint marked ``"gap"`` is joined to the previous one with a straight
@@ -50,15 +56,30 @@ IMAGES = HERE.parent / "images"
 def ink_masks(rgb):
     im = rgb.astype(float) / 255.0
     h, s, v = np.moveaxis(rgb2hsv(im), -1, 0)
-    r, g, _ = np.moveaxis(im, -1, 0)
+    r, g, b = np.moveaxis(im, -1, 0)
     red = (s > 0.55) & (r > 0.75) & (g < 0.45)
     brownish = (h < 0.11) | (h > 0.97)
+    gray = im.mean(axis=-1)
+    background = ndimage.median_filter(gray, size=11)
     return {
+        # Any thin line darker than its local background (faint lines on a
+        # tint). Black line work and red overprint are left out.
+        "ridge": (background - gray > 0.09) & (v > 0.25) & ~red,
         "brown": brownish & (s > 0.28) & (v > 0.25) & (v < 0.9) & (r > g + 0.08) & ~red,
         "faint": brownish & (s > 0.16) & (v < 0.9) & (r > g + 0.05) & ~red,
         "blue": (h > 0.5) & (h < 0.7) & (s > 0.25) & (v < 0.85),
         "grey": (v < 0.6) & (s < 0.45),
         "water": (h > 0.35) & (h < 0.68) & (s > 0.12) & (v < 0.82),
+        "thinblue": (b - r > 0.09) & (b > g),
+        # Olive-brown contours of early USGS sheets on greenish paper.
+        "olive": (h > 0.05) & (h < 0.22) & (s > 0.25) & (v < 0.8) & ~red,
+        # Brown contours printed over green woodland tint read as dark green.
+        "tinted": (g > r) & (g < 0.5) & (g > 0.18) & (b < 0.12) & (r < 0.45),
+        # Pale blue on yellowed paper: bluer than the paper, not dark, not red.
+        "paleblue": (b - (r + g) / 2 > -0.16) & (v > 0.45) & (v < 0.86) & (r < 0.75) & ~red,
+        # Brown under a pale red overprint: pink ink has green close to blue,
+        # brown ink keeps green clearly above blue.
+        "warm": brownish & (s > 0.12) & (v < 0.92) & (r > g + 0.05) & (g > b + 0.03) & ~red,
     }
 
 
@@ -71,7 +92,10 @@ def smooth_resample(xy, sigma=2.0, step=3.0):
 
 
 def min_cost_path(rgb, colour, via, exclude=()):
-    mask = ink_masks(rgb)[colour]
+    masks = ink_masks(rgb)
+    mask = np.zeros(rgb.shape[:2], bool)
+    for name in colour.split("+"):
+        mask |= masks[name]
     for x0, y0, x1, y1 in exclude:
         mask[y0:y1, x0:x1] = False
     if colour == "water":

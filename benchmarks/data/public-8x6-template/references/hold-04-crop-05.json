@@ -1,0 +1,150 @@
+{
+  "schema_version": "archaeotrace-centerline/1",
+  "coordinate_space": "pixel_xy",
+  "image_size": {
+    "width": 512,
+    "height": 512
+  },
+  "paths": [
+    {
+      "id": "draft-stain-fold-bleed",
+      "closed": false,
+      "points": [
+        [
+          296.2,
+          396.4
+        ],
+        [
+          293.4,
+          395.3
+        ],
+        [
+          290.5,
+          395.6
+        ],
+        [
+          287.9,
+          397.2
+        ],
+        [
+          285.8,
+          399.3
+        ],
+        [
+          283.8,
+          401.6
+        ],
+        [
+          282.1,
+          404.2
+        ],
+        [
+          280.6,
+          406.8
+        ],
+        [
+          279.1,
+          409.4
+        ],
+        [
+          277.1,
+          411.7
+        ],
+        [
+          274.8,
+          413.6
+        ],
+        [
+          272.2,
+          415.1
+        ],
+        [
+          269.3,
+          416.1
+        ],
+        [
+          266.4,
+          417.0
+        ],
+        [
+          263.6,
+          418.0
+        ],
+        [
+          260.6,
+          418.7
+        ],
+        [
+          257.6,
+          419.0
+        ],
+        [
+          254.6,
+          419.3
+        ],
+        [
+          251.7,
+          420.0
+        ],
+        [
+          248.7,
+          420.6
+        ],
+        [
+          245.7,
+          421.0
+        ],
+        [
+          242.7,
+          421.3
+        ],
+        [
+          239.7,
+          421.7
+        ],
+        [
+          236.7,
+          422.1
+        ],
+        [
+          233.7,
+          422.6
+        ],
+        [
+          230.7,
+          423.1
+        ],
+        [
+          227.7,
+          423.5
+        ],
+        [
+          224.7,
+          424.0
+        ],
+        [
+          221.8,
+          424.5
+        ],
+        [
+          218.8,
+          424.9
+        ],
+        [
+          215.8,
+          425.4
+        ],
+        [
+          212.8,
+          425.9
+        ]
+      ]
+    }
+  ],
+  "metadata": {
+    "annotation_status": "draft_unreviewed",
+    "authoring_method": "draft: waypoints picked by eye on enlarged views of the immutable source crop, joined by a minimum-cost path over a colour mask of the target ink (black grid, black text and red overprint excluded unless the mask is named for them), smoothed and resampled every 3 px; stretches hidden under labels are straight joins; rebuild with drafting/draft_references.py and drafting/waypoints.json; no ArchaeoTrace tracing code was run",
+    "target_description": "a thin contour east of Wonam-ni that crosses a black grid line and then runs under the pale red overprinted character 里 of 元岩里; the stretch under the character is a straight join and the line beyond it is left for review",
+    "publication_use": "forbidden until independent review and adjudication"
+  }
+}

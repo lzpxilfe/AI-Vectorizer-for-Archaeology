@@ -1,0 +1,73 @@
+ArchaeoTrace public benchmark rights and provenance snapshot
+============================================================
+
+Snapshot date: 2026-11-29 (Asia/Seoul)
+Dataset slot: hold-01
+Origin group: usgs_htmc
+
+Selected product
+----------------
+
+Title: USGS 1:62500-scale Quadrangle for Thirteenth Lake, NY 1898
+Publisher: U.S. Geological Survey
+HTMC scan identifier: 140006
+
+The product was chosen by the seeded procedure recorded in
+selection/select_usgs.py, selection/usgs-constraints.json and
+selection/usgs-selection.json. The downloaded GeoTIFF embeds XMP naming its
+creator as "U.S. Geological Survey", its collection as "Historical Topographic
+Map Collection", and its title as "Thirteenth Lake, NY, 1:62,500 quad, 1898, USGS".
+
+The TNMAccess products API and ScienceBase did not respond from the snapshot
+environment (HTTP 504 and 403), so the provenance identifier recorded in the
+plan is the HTMC scan identifier carried in the official object name.
+
+Original GeoTIFF URL:
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Thirteenth%20Lake_140006_1898_62500_geo.tif
+
+Captured object facts:
+- Content-Type: image/tiff
+- Content-Length: 8649720
+- Last-Modified: Mon, 04 Jun 2018 18:10:45 GMT
+- ETag: "da22d08eb28e1d8a1f7be4249c39a75a"
+- SHA-256: 7266273dcc5976387031ff4d50f2d6432d9ce16a87b27ee1cac3ac0b3ebb9307
+- Pixel dimensions: 4963 x 5979
+
+Stored source raster
+--------------------
+
+The stored file is the original GeoTIFF, byte for byte:
+sources/usgs-thirteenth-lake-ny-1898-62500.tif
+
+Crops in the original pixel grid:
+
+- hold-01-crop-01 (clean_dark_curve): x=1800, y=2020; 512 x 512
+- hold-01-crop-02 (thick_or_scale): x=2320, y=1500; 512 x 512
+- hold-01-crop-03 (faded_or_broken): x=2840, y=2540; 512 x 512
+- hold-01-crop-04 (colored_line): x=2840, y=1500; 512 x 512
+- hold-01-crop-05 (text_or_number_crossing): x=2320, y=2540; 512 x 512
+- hold-01-crop-06 (dense_parallel): x=2320, y=2020; 512 x 512
+
+Rights evidence
+---------------
+
+USGS rights FAQ:
+https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1
+
+The FAQ states that topographic maps produced by the USGS are in the public
+domain and not copyrighted, with exceptions that apply only to US Topo maps
+from 2009 onward. This product is a Historical Topographic Map Collection scan
+of a 1898 map, so none of those exceptions applies. The official
+HTMC collection page labels its material "Sources/Usage: Public Domain.":
+https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past
+
+Recorded rights status: public_domain
+Recorded license label: U.S. Public Domain
+
+Scope and review warning
+------------------------
+
+This snapshot records the evidence for this exact product only. The six
+ordered centerlines stored for hold-01 are drafts; they have not passed
+independent review or adjudication and must not be used to publish benchmark
+rankings.

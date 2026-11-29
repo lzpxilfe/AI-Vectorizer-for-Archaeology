@@ -25,7 +25,7 @@ download와 repository-local `d292…` 사전 후보는
 | 지형 산출 | 실험적 구현 | 저장된 입력으로 선형 TIN DEM과 GDAL hillshade 생성; `0.1.8`부터 생성 전 입력 점검 목록과 저장하지 않은 편집의 저장 안내를 표시 |
 | 모델 무결성 | 구현 | 고정 URL·크기·SHA-256 검증, 임시 파일, 원자 게시, 실패 시 복원 |
 | 재현 benchmark | 개발자용 구현 | 4개 독립 method ID, worker v1/v2 호환, 공개 8×6 dataset 계약과 최종 centerline 지표 |
-| 공개 역사 지도 dataset | 미완성 gate | USGS 1개 도엽·6개 draft crop staged; 나머지 7개 도엽·독립 검수 전에는 ranking 불가 |
+| 공개 역사 지도 dataset | 미완성 gate | 8개 도엽·48개 crop·중심선 초안 staged; 독립 검수·adjudication 전에는 ranking 불가 |
 | 위상 QA·불확실성·DEM provenance | 미구현 | 교차·중복·고도 이상 검출, NoData/불확실성, sidecar manifest는 로드맵 항목 |
 
 `구현`은 기능 경로가 코드와 테스트에 존재한다는 뜻입니다. 실제 고지도 정확도나
@@ -302,13 +302,17 @@ template은 8개 도엽×6개 무손실 PNG, 도엽 단위 calibration/locked ho
 층, 원본·권리 snapshot·crop·주석 검수 hash를 강제합니다. 재배포 가능한 USGS 4개와
 권리가 명확한 한국·한반도 4개 도엽 및 독립 검수가 실제로 채워질 때까지
 `publication_ranking_eligible`은 false이며 성능 순위를 주장할 수 없습니다.
-calibration 도엽 `cal-01`(USGS HTMC East Denver 1890)과 `cal-03`·`cal-04`(미 육군
-지도국 한국 1:50,000 L751 의정부·Chip'o-ri, 1951, ANU 저장소의 "Copyright Expired"
-항목)는 원본·권리 snapshot과 6개 PNG·prompt·중심선 초안까지 staged 상태입니다.
-한국 도엽은 원본 TIFF가 커서 6개 crop을 담은 무손실 PNG 창을 저장하고, 원본 해시와
-창 좌표를 권리 snapshot에 기록합니다. `benchmarks.public_assets`는
+8개 도엽 모두 원본·권리 snapshot과 6개 PNG·prompt·중심선 초안까지 staged 상태입니다.
+USGS HTMC 4개(calibration East Denver CO 1890·Broad Brook CT 1953, holdout Thirteenth
+Lake NY 1898·Fort Bliss TX 1945)는 원본 GeoTIFF를 그대로 저장합니다. `cal-01` 뒤의 USGS
+3개는 #6의 조건을 미리 고정한 뒤(`selection/usgs-constraints.json`) 공개 bucket 목록을
+seed 해시 순서로 보고 시각 조건을 처음 통과한 도엽을 골랐으며, 살펴본 후보와 판정 이유,
+사용한 목록을 `selection/`에 남깁니다. 한국 4개(미 육군 지도국 1:50,000 L751, 1951,
+ANU 저장소의 "Copyright Expired" 항목: 의정부·Chip'o-ri·Yongdam·Osan-ni)는 원본 TIFF가
+커서 6개 crop을 담은 무손실 PNG 창을 저장하고, 원본 해시와 창 좌표를 권리 snapshot에
+기록합니다. `benchmarks.public_assets`는
 PNG가 선언 좌표의 원본 픽셀과 정확히 같은지 검증하며, 중심선은 별도 검수와
-adjudication이 끝날 때까지 명시적으로 draft로 남습니다. 한국 도엽 초안은 확대
+adjudication이 끝날 때까지 명시적으로 draft로 남습니다. `cal-01`을 뺀 초안은 확대
 화면에서 눈으로 고른 경유점을 목표 잉크 색 마스크 위 최소비용 경로로 이은 것이며
 (`drafting/draft_references.py`, ArchaeoTrace 추적 코드 미사용), 최소비용 경로라는
 점에서 Live-Wire 계열과 가정을 공유하므로 독립 검수가 더욱 필요합니다.

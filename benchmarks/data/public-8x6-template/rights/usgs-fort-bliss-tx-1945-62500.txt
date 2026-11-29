@@ -1,0 +1,73 @@
+ArchaeoTrace public benchmark rights and provenance snapshot
+============================================================
+
+Snapshot date: 2026-11-29 (Asia/Seoul)
+Dataset slot: hold-02
+Origin group: usgs_htmc
+
+Selected product
+----------------
+
+Title: USGS 1:62500-scale Quadrangle for Fort Bliss, TX 1945
+Publisher: U.S. Geological Survey
+HTMC scan identifier: 108210
+
+The product was chosen by the seeded procedure recorded in
+selection/select_usgs.py, selection/usgs-constraints.json and
+selection/usgs-selection.json. The downloaded GeoTIFF embeds XMP naming its
+creator as "U.S. Geological Survey", its collection as "Historical Topographic
+Map Collection", and its title as "Fort Bliss, TX, 1:62,500 quad, 1945, USGS".
+
+The TNMAccess products API and ScienceBase did not respond from the snapshot
+environment (HTTP 504 and 403), so the provenance identifier recorded in the
+plan is the HTMC scan identifier carried in the official object name.
+
+Original GeoTIFF URL:
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Fort%20Bliss_108210_1945_62500_geo.tif
+
+Captured object facts:
+- Content-Type: image/tiff
+- Content-Length: 6530916
+- Last-Modified: Mon, 04 Jun 2018 01:02:04 GMT
+- ETag: "75e0da25c5688ba0f094e9ea091e40da"
+- SHA-256: bdcb90babf98488f7610c7fdf9d7a4d5c6320c0be41e3e882e578e2540eb9426
+- Pixel dimensions: 5088 x 6254
+
+Stored source raster
+--------------------
+
+The stored file is the original GeoTIFF, byte for byte:
+sources/usgs-fort-bliss-tx-1945-62500.tif
+
+Crops in the original pixel grid:
+
+- hold-02-crop-01 (stain_fold_bleed): x=3900, y=1300; 512 x 512
+- hold-02-crop-02 (straight_grid_distractor): x=1150, y=2380; 512 x 512
+- hold-02-crop-03 (clean_dark_curve): x=1500, y=1300; 512 x 512
+- hold-02-crop-04 (thick_or_scale): x=3500, y=3300; 512 x 512
+- hold-02-crop-05 (faded_or_broken): x=4400, y=2300; 512 x 512
+- hold-02-crop-06 (colored_line): x=1300, y=4950; 512 x 512
+
+Rights evidence
+---------------
+
+USGS rights FAQ:
+https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1
+
+The FAQ states that topographic maps produced by the USGS are in the public
+domain and not copyrighted, with exceptions that apply only to US Topo maps
+from 2009 onward. This product is a Historical Topographic Map Collection scan
+of a 1945 map, so none of those exceptions applies. The official
+HTMC collection page labels its material "Sources/Usage: Public Domain.":
+https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past
+
+Recorded rights status: public_domain
+Recorded license label: U.S. Public Domain
+
+Scope and review warning
+------------------------
+
+This snapshot records the evidence for this exact product only. The six
+ordered centerlines stored for hold-02 are drafts; they have not passed
+independent review or adjudication and must not be used to publish benchmark
+rankings.

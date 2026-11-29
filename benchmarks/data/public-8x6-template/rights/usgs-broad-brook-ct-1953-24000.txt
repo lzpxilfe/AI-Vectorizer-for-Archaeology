@@ -1,0 +1,73 @@
+ArchaeoTrace public benchmark rights and provenance snapshot
+============================================================
+
+Snapshot date: 2026-11-29 (Asia/Seoul)
+Dataset slot: cal-02
+Origin group: usgs_htmc
+
+Selected product
+----------------
+
+Title: USGS 1:24000-scale Quadrangle for Broad Brook, CT 1953
+Publisher: U.S. Geological Survey
+HTMC scan identifier: 330484
+
+The product was chosen by the seeded procedure recorded in
+selection/select_usgs.py, selection/usgs-constraints.json and
+selection/usgs-selection.json. The downloaded GeoTIFF embeds XMP naming its
+creator as "U.S. Geological Survey", its collection as "Historical Topographic
+Map Collection", and its title as "Broad Brook, CT, 1:24,000 quad, 1953, USGS".
+
+The TNMAccess products API and ScienceBase did not respond from the snapshot
+environment (HTTP 504 and 403), so the provenance identifier recorded in the
+plan is the HTMC scan identifier carried in the official object name.
+
+Original GeoTIFF URL:
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CT/CT_Broad%20Brook_330484_1953_24000_geo.tif
+
+Captured object facts:
+- Content-Type: image/tiff
+- Content-Length: 11217065
+- Last-Modified: Sun, 03 Jun 2018 22:43:13 GMT
+- ETag: "59a5b65b4766fcd522e92968fd34cc4d"
+- SHA-256: c8c94106eda86389ec916ee4472d6e11257497962d9dbcbf48a76ad96c4edf0b
+- Pixel dimensions: 6596 x 8042
+
+Stored source raster
+--------------------
+
+The stored file is the original GeoTIFF, byte for byte:
+sources/usgs-broad-brook-ct-1953-24000.tif
+
+Crops in the original pixel grid:
+
+- cal-02-crop-01 (stain_fold_bleed): x=3220, y=1300; 512 x 512
+- cal-02-crop-02 (straight_grid_distractor): x=700, y=3100; 512 x 512
+- cal-02-crop-03 (clean_dark_curve): x=3740, y=2340; 512 x 512
+- cal-02-crop-04 (thick_or_scale): x=3220, y=2340; 512 x 512
+- cal-02-crop-05 (faded_or_broken): x=2700, y=1820; 512 x 512
+- cal-02-crop-06 (colored_line): x=3220, y=1820; 512 x 512
+
+Rights evidence
+---------------
+
+USGS rights FAQ:
+https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1
+
+The FAQ states that topographic maps produced by the USGS are in the public
+domain and not copyrighted, with exceptions that apply only to US Topo maps
+from 2009 onward. This product is a Historical Topographic Map Collection scan
+of a 1953 map, so none of those exceptions applies. The official
+HTMC collection page labels its material "Sources/Usage: Public Domain.":
+https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past
+
+Recorded rights status: public_domain
+Recorded license label: U.S. Public Domain
+
+Scope and review warning
+------------------------
+
+This snapshot records the evidence for this exact product only. The six
+ordered centerlines stored for cal-02 are drafts; they have not passed
+independent review or adjudication and must not be used to publish benchmark
+rankings.

@@ -1,0 +1,82 @@
+{
+ "schema": "archaeotrace-usgs-selection/1",
+ "selected_on": "2026-11-29",
+ "constraints": "usgs-constraints.json",
+ "listing": {
+  "file": "htmc-listing-2026-11-29.tsv.gz",
+  "source": "https://prd-tnm.s3.amazonaws.com/?list-type=2&prefix=StagedProducts/Maps/HistoricalTopo/GeoTIFF/",
+  "listed_on": "2026-11-29",
+  "object_count": 186516,
+  "uncompressed_sha256": "6ea010747129e16abcfb6db538ea5f17af07f394940af41f0e32ed61bcad7fe3",
+  "reproduce": "python3 select_usgs.py order htmc-listing-2026-11-29.tsv.gz 4"
+ },
+ "procedure": "Candidates matching the filename constraints are ordered by sha256(seed:slot:key) and inspected in that order on a reduced overview of the whole sheet; the first that passes the slot's visual_check is taken. Crop positions inside a selected sheet were then chosen by eye so that each crop holds a line of its assigned difficulty stratum; that choice is not seeded.",
+ "slots": {
+  "cal-02": {
+   "pool_size": 77270,
+   "inspected": [
+    {
+     "rank": 1,
+     "key": "KS/KS_Mankato NW_511934_1969_24000_geo.tif",
+     "verdict": "rejected",
+     "reason": "flat plain: no woodland tint and no area of closely spaced contours"
+    },
+    {
+     "rank": 2,
+     "key": "CT/CT_Broad Brook_330484_1953_24000_geo.tif",
+     "verdict": "accepted",
+     "reason": "green woodland tint with closely spaced contours on the eastern hills; straight roads, grid ticks and a river with blue lines"
+    }
+   ],
+   "selected": {
+    "key": "CT/CT_Broad Brook_330484_1953_24000_geo.tif",
+    "htmc_scan": "330484",
+    "stored_as": "../sources/usgs-broad-brook-ct-1953-24000.tif"
+   }
+  },
+  "hold-01": {
+   "pool_size": 6165,
+   "inspected": [
+    {
+     "rank": 1,
+     "key": "NY/NY_Thirteenth Lake_140006_1898_62500_geo.tif",
+     "verdict": "accepted",
+     "reason": "brown contours closely spaced on steep Adirondack slopes; blue lakes and streams"
+    }
+   ],
+   "selected": {
+    "key": "NY/NY_Thirteenth Lake_140006_1898_62500_geo.tif",
+    "htmc_scan": "140006",
+    "stored_as": "../sources/usgs-thirteenth-lake-ny-1898-62500.tif"
+   }
+  },
+  "hold-02": {
+   "pool_size": 115378,
+   "inspected": [
+    {
+     "rank": 1,
+     "key": "WA/WA_Mt Baker_242741_1952_62500_geo.tif",
+     "verdict": "rejected",
+     "reason": "clean scan: no visible stain, fold line or fading crossing contours"
+    },
+    {
+     "rank": 2,
+     "key": "CA/CA_Tejon Ranch_295408_1966_24000_geo.tif",
+     "verdict": "rejected",
+     "reason": "clean scan: no visible stain, fold line or fading crossing contours"
+    },
+    {
+     "rank": 3,
+     "key": "TX/TX_Fort Bliss_108210_1945_62500_geo.tif",
+     "verdict": "accepted",
+     "reason": "text from the back of the sheet shows through across the contours and parts of the sheet are faded; straight section and road lines present"
+    }
+   ],
+   "selected": {
+    "key": "TX/TX_Fort Bliss_108210_1945_62500_geo.tif",
+    "htmc_scan": "108210",
+    "stored_as": "../sources/usgs-fort-bliss-tx-1945-62500.tif"
+   }
+  }
+ }
+}

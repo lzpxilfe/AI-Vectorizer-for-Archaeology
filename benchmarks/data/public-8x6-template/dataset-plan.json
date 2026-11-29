@@ -314,133 +314,281 @@
       "split": "calibration",
       "origin_group": "usgs_htmc",
       "source": {
-        "title": "Unresolved rights-cleared source slot cal-02",
-        "publisher": null,
-        "date_or_sheet": null,
-        "source_url": null,
-        "provenance_id": null,
-        "license": null,
-        "rights_status": "unresolved",
-        "rights_statement_url": null,
-        "text_snapshot": null,
-        "text_snapshot_sha256": null,
-        "source_raster": null,
-        "source_raster_sha256": null
+        "title": "USGS 1:24000-scale Quadrangle for Broad Brook, CT 1953",
+        "publisher": "U.S. Geological Survey",
+        "date_or_sheet": "Broad Brook, Connecticut; 1953; 1:24,000; HTMC scan 330484",
+        "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/CT/CT_Broad%20Brook_330484_1953_24000_geo.tif",
+        "provenance_id": {
+          "authority": "usgs.gov",
+          "namespace": "htmc-scan",
+          "value": "330484"
+        },
+        "license": "U.S. Public Domain",
+        "rights_status": "public_domain",
+        "rights_statement_url": "https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1",
+        "text_snapshot": "rights/usgs-broad-brook-ct-1953-24000.txt",
+        "text_snapshot_sha256": "c50335c4f7c4efa24d12e77360934a80d4417900107744288d3a585dc741779e",
+        "source_raster": "sources/usgs-broad-brook-ct-1953-24000.tif",
+        "source_raster_sha256": "c8c94106eda86389ec916ee4472d6e11257497962d9dbcbf48a76ad96c4edf0b"
       },
       "crops": [
         {
           "id": "cal-02-crop-01",
           "slot": 1,
           "difficulty_stratum": "stain_fold_bleed",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3220,
+            1300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3220,
+            1300
+          ],
+          "image": "images/cal-02-crop-01.png",
+          "image_sha256": "c399edbd3059a692afbfec5a02c6a75c838c58bb02d350eff2514fb50a26de8e",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              12.7,
+              35.7
+            ],
+            "end_xy": [
+              151.6,
+              3.8
+            ],
+            "previous_xy": [
+              2,
+              25
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-01.json",
+          "ordered_reference_sha256": "964fd8472f3422a91e1f704c27c90b503b1dfef23aacbd32100688fa1df6953f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin contour whose colour changes from dark green to brown where it leaves the overprinted green woodland tint, then passes between two building symbols; independent review and adjudication are pending."
         },
         {
           "id": "cal-02-crop-02",
           "slot": 2,
           "difficulty_stratum": "straight_grid_distractor",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            700,
+            3100,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            700,
+            3100
+          ],
+          "image": "images/cal-02-crop-02.png",
+          "image_sha256": "633c038a398937888c0aedb31f5354317f6d8a6fdc87fb1cb05a371c1ff8c5b7",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              280.4,
+              84.8
+            ],
+            "end_xy": [
+              247.2,
+              338.6
+            ],
+            "previous_xy": [
+              289,
+              73
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-02.json",
+          "ordered_reference_sha256": "1f340d50d7a2761590d50f32d4a3858973dc8114ac1b26eaf9262f00226391de",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin contour that leaves green woodland tint and crosses a straight black double-line road before turning beside a building; a straight rail line and bridge cross the lower part of the tile; independent review and adjudication are pending."
         },
         {
           "id": "cal-02-crop-03",
           "slot": 3,
           "difficulty_stratum": "clean_dark_curve",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3740,
+            2340,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3740,
+            2340
+          ],
+          "image": "images/cal-02-crop-03.png",
+          "image_sha256": "e50629f91c0c1164835714f6364a943276f042699cd25fbb5fe2dbe6b94fd936",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              398.8,
+              264.4
+            ],
+            "end_xy": [
+              394.2,
+              266.0
+            ],
+            "previous_xy": [
+              386,
+              272
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-03.json",
+          "ordered_reference_sha256": "2ec82d6467016d1655f766f7f1f1a71ff27991e37884e6d87bb24c267f74943a",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a clean closed brown contour around a small knoll east of the 134 spot height, traced almost all the way round; a thinner contour touches it at the bottom; independent review and adjudication are pending."
         },
         {
           "id": "cal-02-crop-04",
           "slot": 4,
           "difficulty_stratum": "thick_or_scale",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3220,
+            2340,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3220,
+            2340
+          ],
+          "image": "images/cal-02-crop-04.png",
+          "image_sha256": "aecef393edfa8f92f17ffb539dc27018e9f13d71376bdc51df202b72291d4a96",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              509.6,
+              271.8
+            ],
+            "end_xy": [
+              407.2,
+              174.7
+            ],
+            "previous_xy": [
+              511,
+              261
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-04.json",
+          "ordered_reference_sha256": "49ddfc9eea92420863362bd28e13e2cc8491ca763f201a1390e6b0370d879846",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the heavier 150 ft index contour, broken for its 150 label, among thinner 10 ft contours; independent review and adjudication are pending."
         },
         {
           "id": "cal-02-crop-05",
           "slot": 5,
           "difficulty_stratum": "faded_or_broken",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2700,
+            1820,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2700,
+            1820
+          ],
+          "image": "images/cal-02-crop-05.png",
+          "image_sha256": "902ab0462dfc7d311ab61a3fa7fda371ca2fb2bfd9e28804ea132b1af1442bde",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              223.6,
+              40.8
+            ],
+            "end_xy": [
+              266.5,
+              374.2
+            ],
+            "previous_xy": [
+              217,
+              27
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-05.json",
+          "ordered_reference_sha256": "9c39bf5cdf36e3087696cdd1fd7c1d8134da10a014ed8cba06cda0d3a53d00c5",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a faint, thin contour printed over green woodland tint, passing beside the large black letter N; independent review and adjudication are pending."
         },
         {
           "id": "cal-02-crop-06",
           "slot": 6,
           "difficulty_stratum": "colored_line",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3220,
+            1820,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3220,
+            1820
+          ],
+          "image": "images/cal-02-crop-06.png",
+          "image_sha256": "6db498ae6df190ced8462ddb072ffb4b64495c425e7852872194738a3f6549b2",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              395.8,
+              2.5
+            ],
+            "end_xy": [
+              290.8,
+              369.2
+            ],
+            "previous_xy": [
+              383,
+              0
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/cal-02-crop-06.json",
+          "ordered_reference_sha256": "ff252897b491ad854bdee602a69b42c45837ebd9b83d45d4089bb1f3950f5afb",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of centreline of the tightly meandering double-line Scantic River, blue banks around pale blue water, between brown contours and green woodland tint; independent review and adjudication are pending."
         }
       ]
     },
@@ -1018,133 +1166,281 @@
       "split": "holdout",
       "origin_group": "usgs_htmc",
       "source": {
-        "title": "Unresolved rights-cleared source slot hold-01",
-        "publisher": null,
-        "date_or_sheet": null,
-        "source_url": null,
-        "provenance_id": null,
-        "license": null,
-        "rights_status": "unresolved",
-        "rights_statement_url": null,
-        "text_snapshot": null,
-        "text_snapshot_sha256": null,
-        "source_raster": null,
-        "source_raster_sha256": null
+        "title": "USGS 1:62500-scale Quadrangle for Thirteenth Lake, NY 1898",
+        "publisher": "U.S. Geological Survey",
+        "date_or_sheet": "Thirteenth Lake, New York; 1898; 1:62,500; HTMC scan 140006",
+        "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/NY/NY_Thirteenth%20Lake_140006_1898_62500_geo.tif",
+        "provenance_id": {
+          "authority": "usgs.gov",
+          "namespace": "htmc-scan",
+          "value": "140006"
+        },
+        "license": "U.S. Public Domain",
+        "rights_status": "public_domain",
+        "rights_statement_url": "https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1",
+        "text_snapshot": "rights/usgs-thirteenth-lake-ny-1898-62500.txt",
+        "text_snapshot_sha256": "4c8de12e82ea21c8b1dd1538d878bc02bc014b066d71ad7aa8f25a2a8ebfd1ab",
+        "source_raster": "sources/usgs-thirteenth-lake-ny-1898-62500.tif",
+        "source_raster_sha256": "7266273dcc5976387031ff4d50f2d6432d9ce16a87b27ee1cac3ac0b3ebb9307"
       },
       "crops": [
         {
           "id": "hold-01-crop-01",
           "slot": 1,
           "difficulty_stratum": "clean_dark_curve",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1800,
+            2020,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1800,
+            2020
+          ],
+          "image": "images/hold-01-crop-01.png",
+          "image_sha256": "7d6ecb7e82b5cb1a20ca1e3cada2253c8e046058cb67a407e2ca6ddc2ed8ac01",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              226.5,
+              480.2
+            ],
+            "end_xy": [
+              43.8,
+              406.7
+            ],
+            "previous_xy": [
+              221,
+              494
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-01.json",
+          "ordered_reference_sha256": "0472bd7e219c3b956446418241640ac80da9e3e7c009b0236e9479d64ab498dd",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of one thin olive-brown contour wrapping the north side of a small two-summit hill, with no labels on it; independent review and adjudication are pending."
         },
         {
           "id": "hold-01-crop-02",
           "slot": 2,
           "difficulty_stratum": "thick_or_scale",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2320,
+            1500,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2320,
+            1500
+          ],
+          "image": "images/hold-01-crop-02.png",
+          "image_sha256": "d500fd8009430e5da68a02e73dd8b1c5aae27e8a7e7cb55af7c7d2247dfd9dc1",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              510.2,
+              331.5
+            ],
+            "end_xy": [
+              330.8,
+              411.4
+            ],
+            "previous_xy": [
+              511,
+              325
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-02.json",
+          "ordered_reference_sha256": "4cfdd318a1c9bb102b1ff4bdb3048af11968b8d771f643737bcbc982b30d0d6f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the heavier 2000 ft index contour, traced through its 2000 label and around a sharp V among thinner contours spaced 6-9 px apart; independent review and adjudication are pending."
         },
         {
           "id": "hold-01-crop-03",
           "slot": 3,
           "difficulty_stratum": "faded_or_broken",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2840,
+            2540,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2840,
+            2540
+          ],
+          "image": "images/hold-01-crop-03.png",
+          "image_sha256": "7b7db8b1e90963593bdcfe1d3f43725c47caf95296341ecded57745792093a32",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              260.9,
+              248.8
+            ],
+            "end_xy": [
+              250.2,
+              182.7
+            ],
+            "previous_xy": [
+              269,
+              236
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-03.json",
+          "ordered_reference_sha256": "983816719ed6dfadc00eec54a5f84e14e0f753c8addb4e78f13f3177b7a0f06f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin, lightly printed contour on flat ground south of Mud Pond, between a blue stream and a black township line; independent review and adjudication are pending."
         },
         {
           "id": "hold-01-crop-04",
           "slot": 4,
           "difficulty_stratum": "colored_line",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2840,
+            1500,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2840,
+            1500
+          ],
+          "image": "images/hold-01-crop-04.png",
+          "image_sha256": "ae4e006f7cd2406cd769b517bd13fe18b3bb37494ef892701c7cb7d37fcc17fd",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              386.2,
+              100.8
+            ],
+            "end_xy": [
+              215.0,
+              329.2
+            ],
+            "previous_xy": [
+              397,
+              90
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-04.json",
+          "ordered_reference_sha256": "8667c615d2af607fc62a4c4cdd390adfbf697874eadb9c86c03192fd1801d2cf",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin blue stream that crosses the italic 'Botheration Pond' label, a stream junction and a black township line among olive-brown contours; independent review and adjudication are pending."
         },
         {
           "id": "hold-01-crop-05",
           "slot": 5,
           "difficulty_stratum": "text_or_number_crossing",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2320,
+            2540,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2320,
+            2540
+          ],
+          "image": "images/hold-01-crop-05.png",
+          "image_sha256": "4266bfafe5ecd2c89ca43a5b09678ab8a43283fd4221dd715905256054474042",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              229.3,
+              138.8
+            ],
+            "end_xy": [
+              206.8,
+              282.4
+            ],
+            "previous_xy": [
+              223,
+              125
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-05.json",
+          "ordered_reference_sha256": "0e76a9dab8d6dae531ef67b78956a67308ed82780ba63e3e21708b149fd73bf0",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the heavier 2300 ft index contour where it passes under its 2300 label, between thin contours 6-9 px apart; independent review and adjudication are pending."
         },
         {
           "id": "hold-01-crop-06",
           "slot": 6,
           "difficulty_stratum": "dense_parallel",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            2320,
+            2020,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            2320,
+            2020
+          ],
+          "image": "images/hold-01-crop-06.png",
+          "image_sha256": "c9903bd51edda3cd38c78df7b1fde08e8b7cc12e1280a2f2597371bdb0c1209f",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              75.0,
+              136.8
+            ],
+            "end_xy": [
+              78.1,
+              261.2
+            ],
+            "previous_xy": [
+              75,
+              122
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-01-crop-06.json",
+          "ordered_reference_sha256": "cc9f4d89fbf2995c386d37e6eb0b64fc7eba0cdd822db4dc3295a86c7bc68f7f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the heavier index contour inside a band of thin contours about 3 px apart on the steep west slope of Durant Mt; independent review and adjudication are pending."
         }
       ]
     },
@@ -1154,133 +1450,281 @@
       "split": "holdout",
       "origin_group": "usgs_htmc",
       "source": {
-        "title": "Unresolved rights-cleared source slot hold-02",
-        "publisher": null,
-        "date_or_sheet": null,
-        "source_url": null,
-        "provenance_id": null,
-        "license": null,
-        "rights_status": "unresolved",
-        "rights_statement_url": null,
-        "text_snapshot": null,
-        "text_snapshot_sha256": null,
-        "source_raster": null,
-        "source_raster_sha256": null
+        "title": "USGS 1:62500-scale Quadrangle for Fort Bliss, TX 1945",
+        "publisher": "U.S. Geological Survey",
+        "date_or_sheet": "Fort Bliss, Texas; 1945; 1:62,500; HTMC scan 108210",
+        "source_url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/GeoTIFF/TX/TX_Fort%20Bliss_108210_1945_62500_geo.tif",
+        "provenance_id": {
+          "authority": "usgs.gov",
+          "namespace": "htmc-scan",
+          "value": "108210"
+        },
+        "license": "U.S. Public Domain",
+        "rights_status": "public_domain",
+        "rights_statement_url": "https://www.usgs.gov/faqs/are-usgs-topographic-maps-copyrighted?items_per_=&items_per_page=6&page=1",
+        "text_snapshot": "rights/usgs-fort-bliss-tx-1945-62500.txt",
+        "text_snapshot_sha256": "964a9ef1d4615f8e21f582b831672739fc39b59a4c5c463338e5a39c87506ae7",
+        "source_raster": "sources/usgs-fort-bliss-tx-1945-62500.tif",
+        "source_raster_sha256": "bdcb90babf98488f7610c7fdf9d7a4d5c6320c0be41e3e882e578e2540eb9426"
       },
       "crops": [
         {
           "id": "hold-02-crop-01",
           "slot": 1,
           "difficulty_stratum": "stain_fold_bleed",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3900,
+            1300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3900,
+            1300
+          ],
+          "image": "images/hold-02-crop-01.png",
+          "image_sha256": "adbce8c6e8e532752bd5c4ff39b0dafa0f9985609785e03f7133393958285365",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              254.7,
+              30.8
+            ],
+            "end_xy": [
+              433.2,
+              449.7
+            ],
+            "previous_xy": [
+              260,
+              17
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-01.json",
+          "ordered_reference_sha256": "ae2a58908020af05afcc7fb05f8059b928e7c58bd74b54977876816eb6329c95",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a contour crossing lines of text from the back of the sheet that show through the scan; independent review and adjudication are pending."
         },
         {
           "id": "hold-02-crop-02",
           "slot": 2,
           "difficulty_stratum": "straight_grid_distractor",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1150,
+            2380,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1150,
+            2380
+          ],
+          "image": "images/hold-02-crop-02.png",
+          "image_sha256": "fae73c50dcca078899e6941500832782f3d9a04f54e58eaa67461bd6cd78e6ba",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              152.9,
+              200.8
+            ],
+            "end_xy": [
+              155.2,
+              439.2
+            ],
+            "previous_xy": [
+              159,
+              187
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-02.json",
+          "ordered_reference_sha256": "c9840d26288d7563b9d6a8e48c9ed17623394ecec00f9b98077ab3fb556e8542",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a contour running parallel to the straight red-hatched military reservation boundary and the black line beside it, about 25 px to the west, with another contour between them; independent review and adjudication are pending."
         },
         {
           "id": "hold-02-crop-03",
           "slot": 3,
           "difficulty_stratum": "clean_dark_curve",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1500,
+            1300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1500,
+            1300
+          ],
+          "image": "images/hold-02-crop-03.png",
+          "image_sha256": "069783b37f1fce2d0243f40fefd3ddf7c05654435268fd8547e3c01a8588af4e",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              351.4,
+              388.2
+            ],
+            "end_xy": [
+              420.6,
+              1.8
+            ],
+            "previous_xy": [
+              345,
+              402
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-03.json",
+          "ordered_reference_sha256": "e4e6352e51116c82c5eb25baa9776d92ffa9577dc1ecda9a4817d68a7e34c5fb",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the 4000 ft index contour north of its label on open ground; faint show-through text from the back of the sheet lies under it; independent review and adjudication are pending."
         },
         {
           "id": "hold-02-crop-04",
           "slot": 4,
           "difficulty_stratum": "thick_or_scale",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            3500,
+            3300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            3500,
+            3300
+          ],
+          "image": "images/hold-02-crop-04.png",
+          "image_sha256": "e6d6ca2812630156b8a8b21a012effeb564860b9286ed2a937970f49d9a21636",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              361.0,
+              1.8
+            ],
+            "end_xy": [
+              163.0,
+              117.8
+            ],
+            "previous_xy": [
+              361,
+              0
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-04.json",
+          "ordered_reference_sha256": "a64b932504f4af44bbb04352cc045c9d8682dd330f784a0f36c04d0dd254f997",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the heavier 4000 ft index contour where it crosses a double-line road and passes under its own label; thinner 20 ft contours elsewhere on the sheet; independent review and adjudication are pending."
         },
         {
           "id": "hold-02-crop-05",
           "slot": 5,
           "difficulty_stratum": "faded_or_broken",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            4400,
+            2300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            4400,
+            2300
+          ],
+          "image": "images/hold-02-crop-05.png",
+          "image_sha256": "26e6613879865f9ef7f67960ab0a7ca8a87c54319fcf99b45e589e2a542a7b07",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              159.7,
+              50.8
+            ],
+            "end_xy": [
+              55.0,
+              469.2
+            ],
+            "previous_xy": [
+              167,
+              38
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-05.json",
+          "ordered_reference_sha256": "6cb908ff114b63cf68c4136b56546ff96e4ef2799b7cd32c319d6ca1f2361a82",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin, lightly printed contour on open ground that thins further below its 4020 label; the stretch under the label is a straight join; independent review and adjudication are pending."
         },
         {
           "id": "hold-02-crop-06",
           "slot": 6,
           "difficulty_stratum": "colored_line",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1300,
+            4950,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1300,
+            4950
+          ],
+          "image": "images/hold-02-crop-06.png",
+          "image_sha256": "6e0972121da362fe743fc0a24e712944ff700d60ee766ec94a98e8769cd04ab8",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              216.8,
+              310.1
+            ],
+            "end_xy": [
+              256.0,
+              504.2
+            ],
+            "previous_xy": [
+              205,
+              301
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-02-crop-06.json",
+          "ordered_reference_sha256": "5a8b4fa7ab35ac61ac7097b274a924157ee16b9b35d3a95b561a5c665e1b2be2",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin blue irrigation canal in El Paso that runs beside and under a black dashed road before continuing south; independent review and adjudication are pending."
         }
       ]
     },
@@ -1290,133 +1734,281 @@
       "split": "holdout",
       "origin_group": "korea_rights_cleared",
       "source": {
-        "title": "Unresolved rights-cleared source slot hold-03",
-        "publisher": null,
-        "date_or_sheet": null,
-        "source_url": null,
-        "provenance_id": null,
-        "license": null,
-        "rights_status": "unresolved",
-        "rights_statement_url": null,
-        "text_snapshot": null,
-        "text_snapshot_sha256": null,
-        "source_raster": null,
-        "source_raster_sha256": null
+        "title": "Korea 1:50,000, Yongdam, Series L751, Sheet 6621 I, 1951",
+        "publisher": "Army Map Service, Corps of Engineers, U.S. Army",
+        "date_or_sheet": "Yongdam; Series L751 Sheet 6621 I; 1951; 1:50,000; print code CV",
+        "source_url": "https://dspace-prod.anu.edu.au/server/api/core/bitstreams/408ae675-b307-4743-acae-72cdb72c5148/content",
+        "provenance_id": {
+          "authority": "hdl.handle.net",
+          "namespace": "anu-open-research",
+          "value": "1885/195378"
+        },
+        "license": "Public domain (copyright expired; U.S. Government work)",
+        "rights_status": "public_domain",
+        "rights_statement_url": "http://hdl.handle.net/1885/195378",
+        "text_snapshot": "rights/ams-l751-yongdam-6621i-1951.txt",
+        "text_snapshot_sha256": "119dbb38555d373e3e06735c849aec2c73b912bae5732c66e084cc5c204f3b92",
+        "source_raster": "sources/ams-l751-yongdam-6621i-1951-window.png",
+        "source_raster_sha256": "962d72ae5409f7b2f83e9184e7f77833334e3a9119c5bc05eb6b0d2518541860"
       },
       "crops": [
         {
           "id": "hold-03-crop-01",
           "slot": 1,
           "difficulty_stratum": "text_or_number_crossing",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1040,
+            520,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1040,
+            520
+          ],
+          "image": "images/hold-03-crop-01.png",
+          "image_sha256": "ceb7d6bc45b888c5fddf5643b53409c77653a787b55a1a8ed0e2343ca88e25f4",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              225.8,
+              113.8
+            ],
+            "end_xy": [
+              212.6,
+              29.2
+            ],
+            "previous_xy": [
+              211,
+              117
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-01.json",
+          "ordered_reference_sha256": "eeb548c44098cbc72d8f24ee7ce53c92eaed5373d55fd225c8fd7ee06d477caa",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a contour that passes under the black 'g' of the place name Ung-bong beside the summit triangle; the stretch under the letter is a straight join; independent review and adjudication are pending."
         },
         {
           "id": "hold-03-crop-02",
           "slot": 2,
           "difficulty_stratum": "dense_parallel",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            520,
+            1040,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            520,
+            1040
+          ],
+          "image": "images/hold-03-crop-02.png",
+          "image_sha256": "56d4b7e4c73bdbd7616196a970956ddc42a088439e85db871ed2725cee21043d",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              372.5,
+              221.8
+            ],
+            "end_xy": [
+              330.8,
+              316.7
+            ],
+            "previous_xy": [
+              379,
+              208
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-02.json",
+          "ordered_reference_sha256": "89bf1033ca95949f5b0e38d4360a83e88ce6a4f69438a5f84f8209c2129d1b5f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of one contour among closely spaced parallel contours (4-8 px apart) on the slope east of the 61 grid line, curving west toward a trail; independent review and adjudication are pending."
         },
         {
           "id": "hold-03-crop-03",
           "slot": 3,
           "difficulty_stratum": "stain_fold_bleed",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            520,
+            520,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            520,
+            520
+          ],
+          "image": "images/hold-03-crop-03.png",
+          "image_sha256": "72ee32f42c00351be8e443c86f135c0b450434531a4c118ed1943c84081456a5",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              150.8,
+              229.4
+            ],
+            "end_xy": [
+              269.2,
+              271.3
+            ],
+            "previous_xy": [
+              139,
+              220
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-03.json",
+          "ordered_reference_sha256": "39ebfbb4f53bb1751d79cf70b2c043ac0d35d6e61dbbb612376d55b28420131d",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin contour crossing dense green woodland stipple printed over it, beside a small closed contour, on the slope above Taehang-dong; independent review and adjudication are pending."
         },
         {
           "id": "hold-03-crop-04",
           "slot": 4,
           "difficulty_stratum": "straight_grid_distractor",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            0,
+            520,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            0,
+            520
+          ],
+          "image": "images/hold-03-crop-04.png",
+          "image_sha256": "a2f17f93807777b6a012e916963b83b737eb79d2318a5a439aec9bf2cc2aedae",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              130.8,
+              308.6
+            ],
+            "end_xy": [
+              133.8,
+              428.3
+            ],
+            "previous_xy": [
+              116,
+              312
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-04.json",
+          "ordered_reference_sha256": "cbf18b4641d5eb018e78a26197175b33a61848289c9f729168d40b86cdce42e8",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a contour that leaves a vertical black grid line, bends round a spur through a set of contours about 4 px apart and returns to the same grid line just above a horizontal grid line; independent review and adjudication are pending."
         },
         {
           "id": "hold-03-crop-05",
           "slot": 5,
           "difficulty_stratum": "clean_dark_curve",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1040,
+            1040,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1040,
+            1040
+          ],
+          "image": "images/hold-03-crop-05.png",
+          "image_sha256": "95702563a809703046c32822e746be511d73c976467a7a6451bef10516ec9180",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              288.8,
+              177.0
+            ],
+            "end_xy": [
+              344.8,
+              194.4
+            ],
+            "previous_xy": [
+              274,
+              177
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-05.json",
+          "ordered_reference_sha256": "20550887996842518359460e238e80cf9cb9e84bda8146a51100271c4ab1ed8f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of an isolated brown contour wrapping around a small closed contour north-west of Tugok, with no labels or lines crossing it; independent review and adjudication are pending."
         },
         {
           "id": "hold-03-crop-06",
           "slot": 6,
           "difficulty_stratum": "thick_or_scale",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            520,
+            0,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            520,
+            0
+          ],
+          "image": "images/hold-03-crop-06.png",
+          "image_sha256": "4088a286f7f9976f6604c7a20e5689e1539b863d36a39ea6815bcc5e55fcbcc8",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              251.4,
+              87.2
+            ],
+            "end_xy": [
+              497.2,
+              64.0
+            ],
+            "previous_xy": [
+              241,
+              98
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-03-crop-06.json",
+          "ordered_reference_sha256": "81065b3d835d3360c766443802ece31bb35ec6a6c43ed5e63da7ce837855a8c1",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of centreline of the double-line river meander around Sinjong-ni, crossed by a black grid line and trails; independent review and adjudication are pending."
         }
       ]
     },
@@ -1426,133 +2018,281 @@
       "split": "holdout",
       "origin_group": "korea_rights_cleared",
       "source": {
-        "title": "Unresolved rights-cleared source slot hold-04",
-        "publisher": null,
-        "date_or_sheet": null,
-        "source_url": null,
-        "provenance_id": null,
-        "license": null,
-        "rights_status": "unresolved",
-        "rights_statement_url": null,
-        "text_snapshot": null,
-        "text_snapshot_sha256": null,
-        "source_raster": null,
-        "source_raster_sha256": null
+        "title": "Korea 1:50,000, Osan-ni, Series L751, Sheet 6625 III, 1951",
+        "publisher": "Army Map Service, Corps of Engineers, U.S. Army",
+        "date_or_sheet": "Osan-ni; Series L751 Sheet 6625 III; 1951; 1:50,000; print code TV",
+        "source_url": "https://dspace-prod.anu.edu.au/server/api/core/bitstreams/305ebe72-d82a-457c-9bdd-f6f65e48a145/content",
+        "provenance_id": {
+          "authority": "hdl.handle.net",
+          "namespace": "anu-open-research",
+          "value": "1885/195377"
+        },
+        "license": "Public domain (copyright expired; U.S. Government work)",
+        "rights_status": "public_domain",
+        "rights_statement_url": "http://hdl.handle.net/1885/195377",
+        "text_snapshot": "rights/ams-l751-osan-ni-6625iii-1951.txt",
+        "text_snapshot_sha256": "a473322c3d6a7f1d08b5a148c4d6e5569b0b875a35e459d7706f71b859b4e3d5",
+        "source_raster": "sources/ams-l751-osan-ni-6625iii-1951-window.png",
+        "source_raster_sha256": "0d417286a2351afbf69c0946e332f9aae7073594f3f6f451e6ceb71faa7707c2"
       },
       "crops": [
         {
           "id": "hold-04-crop-01",
           "slot": 1,
           "difficulty_stratum": "faded_or_broken",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            0,
+            1040,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            0,
+            1040
+          ],
+          "image": "images/hold-04-crop-01.png",
+          "image_sha256": "550624f4fa5a8824fdf5666af6534f20dacc7a139b92966d4989f08ef489da45",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              233.9,
+              100.0
+            ],
+            "end_xy": [
+              234.0,
+              214.0
+            ],
+            "previous_xy": [
+              233,
+              85
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-01.json",
+          "ordered_reference_sha256": "ea457089ceadb7ad3aeb2c95c9ad89ef9f4a1c393b90cfeed1d3e1ee63c67b21",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a pale dashed supplementary contour on flat ground north of Hajich'on, whose gaps between dashes are part of the line; independent review and adjudication are pending."
         },
         {
           "id": "hold-04-crop-02",
           "slot": 2,
           "difficulty_stratum": "colored_line",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            0,
+            0
+          ],
+          "image": "images/hold-04-crop-02.png",
+          "image_sha256": "0ac896f44b71e42fa16f77930c8a967958c6d9335f5738578b4900400e2890db",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              395.8,
+              90.2
+            ],
+            "end_xy": [
+              477.0,
+              349.2
+            ],
+            "previous_xy": [
+              381,
+              86
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-02.json",
+          "ordered_reference_sha256": "35f2e211c64138838003a76a6bc1954d5706c07037473cab1be638dcf0eadbbe",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a pale single-line blue stream east of Sinch'on and Oeam-ni, crossing a black grid line, a dashed trail and a blue marsh symbol; independent review and adjudication are pending."
         },
         {
           "id": "hold-04-crop-03",
           "slot": 3,
           "difficulty_stratum": "text_or_number_crossing",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1040,
+            0,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1040,
+            0
+          ],
+          "image": "images/hold-04-crop-03.png",
+          "image_sha256": "9f3d49c70aed4be297553a498259c6131f29779ce17d5cbd19d4b0cb26a9d92f",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              324.2,
+              75.4
+            ],
+            "end_xy": [
+              290.8,
+              160.6
+            ],
+            "previous_xy": [
+              339,
+              73
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-03.json",
+          "ordered_reference_sha256": "6b4fe957c08c26d4acdf77e05d6f4f98ebc6e31eeba577170f2e541dd0248fd4",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of the 100 m index contour where it passes under its diagonal '100' label near Agong-ni and then crosses a black grid line; independent review and adjudication are pending."
         },
         {
           "id": "hold-04-crop-04",
           "slot": 4,
           "difficulty_stratum": "dense_parallel",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1040,
+            520,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1040,
+            520
+          ],
+          "image": "images/hold-04-crop-04.png",
+          "image_sha256": "724a820c86c89c424d686cb21b535926e4b1982736369db28c8775d7caaff050",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              46.8,
+              112.3
+            ],
+            "end_xy": [
+              50.4,
+              209.2
+            ],
+            "previous_xy": [
+              33,
+              106
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-04.json",
+          "ordered_reference_sha256": "2b71eb157d5702da9d1a339f45931504241bd0b299013e93183c68df95d56471",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of one contour in a nest of closely spaced contours on the north slope of Kandok-san, ending above the place name, with neighbours 5-8 px away; independent review and adjudication are pending."
         },
         {
           "id": "hold-04-crop-05",
           "slot": 5,
           "difficulty_stratum": "stain_fold_bleed",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            520,
+            0,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            520,
+            0
+          ],
+          "image": "images/hold-04-crop-05.png",
+          "image_sha256": "50272a18ced47b34fdb89e16fb87f51aeaa74fa0b374e1a1b886c404375353ec",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              296.2,
+              396.4
+            ],
+            "end_xy": [
+              212.8,
+              425.9
+            ],
+            "previous_xy": [
+              310,
+              402
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-05.json",
+          "ordered_reference_sha256": "0518e1f5944169747584a43488a9b8a7bdfdae890014fc21d6ab66da88faac01",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a thin contour east of Wonam-ni that crosses a black grid line and then runs under the pale red overprinted character 里 of 元岩里; the stretch under the character is a straight join and the line beyond it is left for review; independent review and adjudication are pending."
         },
         {
           "id": "hold-04-crop-06",
           "slot": 6,
           "difficulty_stratum": "straight_grid_distractor",
-          "source_crop_xywh": null,
-          "source_tile_origin_xy": null,
-          "image": null,
-          "image_sha256": null,
-          "prompt": null,
-          "ordered_reference": null,
-          "ordered_reference_sha256": null,
+          "source_crop_xywh": [
+            1950,
+            300,
+            512,
+            512
+          ],
+          "source_tile_origin_xy": [
+            1950,
+            300
+          ],
+          "image": "images/hold-04-crop-06.png",
+          "image_sha256": "5e3e03840735c6bb07edca45c343db24a189c4e428be34b42ef70d4ac61dadca",
+          "prompt": {
+            "schema_version": "archaeotrace-trace-prompt/2",
+            "start_xy": [
+              282.8,
+              255.3
+            ],
+            "end_xy": [
+              338.2,
+              283.9
+            ],
+            "previous_xy": [
+              269,
+              248
+            ],
+            "positive_xy": [],
+            "negative_xy": []
+          },
+          "ordered_reference": "references/hold-04-crop-06.json",
+          "ordered_reference_sha256": "f43e4da0b015d1a5f50e63d97dbaf2da923d2487836e034c6e6c9c6d062213b9",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": null
+          "notes": "Draft of a contour that slants down to a horizontal black grid line south of the 257 m summit and runs 3-5 px above it, beside the vertical grid line it also approaches; independent review and adjudication are pending."
         }
       ]
     }
