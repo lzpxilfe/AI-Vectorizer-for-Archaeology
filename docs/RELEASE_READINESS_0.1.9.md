@@ -1,16 +1,17 @@
-# ArchaeoTrace 0.1.9 experimental release candidate
+# ArchaeoTrace 0.1.9 experimental QGIS release
 
-후보 준비·로컬 검사: 2026-11-26
+후보 준비·로컬 검사: 2026-11-26 · QGIS 업로드: 2026-11-26 · 승인 확인: 2026-11-29
 
-공식 QGIS 공개판 `0.1.8`(2026-11-23)에서 패치 버전을 올린 experimental 공개 후보다.
-이 문서는 업로드할 ZIP과 검증을 결속하는 기록이다. 이전 공개 기록은
+공식 QGIS 공개판 `0.1.8`(2026-11-23)에서 패치 버전을 올린 experimental 공개판이다.
+이 문서는 업로드한 ZIP과 검증, QGIS 게시를 결속하는 기록이다. 이전 공개 기록은
 [0.1.8 릴리스 기록](RELEASE_READINESS_0.1.8.md)에 보존한다.
 
 ## Decision
 
 - 버전: plugin metadata와 citation을 `0.1.9`로 맞추고 `experimental=True`를 유지한다.
-- 공개 상태: 아직 업로드하지 않았다. `CITATION.cff`에는 공개일을 넣지 않았고, Zenodo
-  버전 DOI가 생길 때까지 concept DOI를 쓴다.
+- 공개 상태: QGIS 저장소에 게시·승인되었다(아래 QGIS publication). `CITATION.cff`의
+  공개일은 업로드 시각(UTC) 기준 2026-11-26이다. Zenodo 버전 DOI가 생길 때까지 concept
+  DOI를 쓴다.
 - 정확도·속도: 사람 검수 Holdout 및 사용자 작업 시간 개선을 주장하지 않는다. 지도
   시리즈별 기본 제공 프리셋은 넣지 않았다. 검수된 calibration 도엽에서 확인한 뒤에만
   추가한다.
@@ -85,7 +86,16 @@ detect-secrets의 9건은 공개 모델 파일의 SHA-256 무결성 값 8개와 
 source commit 1개다(`.secrets.baseline` 자체를 세면 27건으로, 0.1.8과 같다). 이번
 변경으로 새로 생긴 항목은 없다. 새 파일 두 개에는 Flake8 지적이 없다.
 
-## Upload steps
+## QGIS publication
+
+| 항목 | 기록 |
+| --- | --- |
+| 업로드 | 2026-11-26 01:17 UTC (KST 10:17), 버전 페이지 `version/0.1.9/` |
+| 승인 | 2026-11-29 확인, `Approved: yes`, experimental, QGIS `3.22.0`-`4.99.0` |
+| 게시 ZIP 대조 | 저장소에서 내려받은 ZIP SHA-256 `340c3160b51fb851a3baa39262d50449872263391302a9fe4b254e126a3433f0`, 2,165,523 bytes, 위 동결 후보와 같음 |
+| 사이트 보안 검사 화면 | 로그인해야 보이는 화면이라 이 기록에서는 직접 확인하지 않았다. 같은 검사 명령을 업로드 전 ZIP에 재현한 결과는 위 표에 있다 |
+
+## Upload steps (as performed)
 
 1. 위 SHA-256과 같은 `ai_vectorizer-0.1.9.zip`을 QGIS plugin 저장소의 ArchaeoTrace
    페이지에서 새 버전으로 업로드한다.
