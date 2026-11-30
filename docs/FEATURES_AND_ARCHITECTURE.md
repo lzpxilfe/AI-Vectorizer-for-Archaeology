@@ -25,7 +25,7 @@ download와 repository-local `d292…` 사전 후보는
 | 지형 산출 | 실험적 구현 | 저장된 입력으로 선형 TIN DEM과 GDAL hillshade 생성; `0.1.8`부터 생성 전 입력 점검 목록과 저장하지 않은 편집의 저장 안내를 표시 |
 | 모델 무결성 | 구현 | 고정 URL·크기·SHA-256 검증, 임시 파일, 원자 게시, 실패 시 복원 |
 | 재현 benchmark | 개발자용 구현 | 4개 독립 method ID, worker v1/v2 호환, 공개 8×6 dataset 계약과 최종 centerline 지표 |
-| 공개 역사 지도 dataset | 미완성 gate | 8개 도엽·48개 crop·중심선 초안 staged; 독립 검수·adjudication 전에는 ranking 불가 |
+| 공개 역사 지도 dataset | 미완성 gate | 8개 도엽·48개 crop·중심선 초안 staged; 두 사람의 독립 확인(맞다/아니다) 전에는 ranking 불가 |
 | 위상 QA·불확실성·DEM provenance | 미구현 | 교차·중복·고도 이상 검출, NoData/불확실성, sidecar manifest는 로드맵 항목 |
 
 `구현`은 기능 경로가 코드와 테스트에 존재한다는 뜻입니다. 실제 고지도 정확도나
@@ -311,8 +311,9 @@ seed 해시 순서로 보고 시각 조건을 처음 통과한 도엽을 골랐�
 ANU 저장소의 "Copyright Expired" 항목: 의정부·Chip'o-ri·Yongdam·Osan-ni)는 원본 TIFF가
 커서 6개 crop을 담은 무손실 PNG 창을 저장하고, 원본 해시와 창 좌표를 권리 snapshot에
 기록합니다. `benchmarks.public_assets`는
-PNG가 선언 좌표의 원본 픽셀과 정확히 같은지 검증하며, 중심선은 별도 검수와
-adjudication이 끝날 때까지 명시적으로 draft로 남습니다. `cal-01`을 뺀 초안은 확대
+PNG가 선언 좌표의 원본 픽셀과 정확히 같은지 검증하며, 중심선은 서로 다른 두 사람이
+같은 선에 '맞다'라고 답할 때까지 명시적으로 draft로 남습니다(`docs/BENCHMARK_REVIEW.md`).
+48개 초안 모두 확대
 화면에서 눈으로 고른 경유점을 목표 잉크 색 마스크 위 최소비용 경로로 이은 것이며
 (`drafting/draft_references.py`, ArchaeoTrace 추적 코드 미사용), 최소비용 경로라는
 점에서 Live-Wire 계열과 가정을 공유하므로 독립 검수가 더욱 필요합니다.

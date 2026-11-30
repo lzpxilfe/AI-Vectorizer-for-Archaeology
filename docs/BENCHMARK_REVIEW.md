@@ -1,139 +1,147 @@
-# Public benchmark review and adjudication
+# Public benchmark line check
 
-공개 벤치마크(8개 도엽 × 6개 crop)의 중심선 초안을 사람이 검수하고 판정하는 절차입니다.
+공개 벤치마크(8개 도엽 × 6개 crop)의 중심선 초안을 사람이 확인하는 절차입니다.
 English follows the Korean section.
 
 ## 한국어
 
-### 왜 필요한가
+### 규칙
 
-48개 crop의 중심선은 모두 초안(`draft_unreviewed`)입니다. 두 사람이 따로 확인하기
-전에는 어떤 추적 방법의 순위도 발표할 수 없습니다. 한 crop이 채택되려면 검수자가
-`approved`로 승인하고, 검수자와 **다른** 판정자가 `accepted`로 채택해야 합니다.
+- 확인하는 사람은 선마다 **맞다 / 아니다** 하나만 답합니다. 선을 직접 고치지 않습니다.
+- '맞다'의 기준은 세 가지입니다.
+  1. **같은 선:** 설명한 선을 처음부터 끝까지 따라가고, 옆 선으로 넘어가지 않는다.
+  2. **잉크 위:** 확대해도 잉크에서 눈에 띄게 벗어난 구간이 없다. 글자에 가려진
+     곳은 직선으로 건너도 된다.
+  3. **시작과 끝:** 초록 점에서 시작해 빨간 점에서 끝나며, 군더더기 꼬리나 끊긴 곳이
+     없다.
+- '아니다'이면 지도에서 문제 위치를 하나 이상 누르고 이유를 고릅니다(옆 선으로
+  넘어감, 잉크에서 벗어남, 설명과 다른 선, 시작·끝이 잘못됨, 기타). '기타'는 메모가
+  필요합니다.
+- 두 사람이 서로의 답을 모른 채 따로 봅니다. **서로 다른 두 사람이 같은 선에 '맞다'라고
+  하고 '아니다'가 하나도 없을 때만** 채택됩니다.
+- '아니다'가 하나라도 있으면 선을 다시 그립니다. 다시 그린 선은 기하가 바뀌므로 이전
+  답은 효력이 없어지고 처음부터 두 사람의 확인을 다시 받습니다.
+- plan에는 첫째 확인자가 `reviewer_id`, 둘째 확인자가 `adjudicator_id`로 기록됩니다.
+  논문에는 두 사람의 일치율을 보고할 수 있습니다.
 
-### 역할
+확인한 사람의 이름(과 ORCID)은 공개 저장소에 남습니다. 확인 페이지에서 동의를 받은
+경우에만 결과를 받습니다. 이 crop으로 추적 도구를 만들거나 조정하지 않도록 안내합니다.
+특히 `hold-*` 도엽은 동결된 holdout입니다.
 
-- 유지관리자: 도엽별 kit를 만들어 보내고, 돌려받은 kit를 plan에 반영해 commit합니다.
-- 검수자: QGIS에서 선을 인쇄된 선에 맞추고 승인 또는 반려합니다.
-- 판정자: 선은 고치지 않고 검수 결과를 채택 또는 반려합니다. 반려된 선은 다시 검수로
-  돌아갑니다.
+### 확인하는 사람
 
-검수자와 판정자는 이름이나 ORCID로 기록되며, 공개 저장소의 review log에 남습니다.
-동의한 사람만 참여시켜 주세요. 검수 중에는 이 crop으로 추적 방법을 조정하거나
-시험하지 않습니다. 특히 `hold-*` 도엽은 동결된 holdout입니다.
+1. 받은 링크(웹 페이지)를 엽니다. GitHub 계정이나 설치가 필요 없습니다.
+2. 이름을 적고 공개 기록에 동의한 뒤 시작합니다. ORCID는 선택입니다.
+3. 선마다 확대해 보고 **맞다** 또는 **아니다**를 누릅니다. 단축키는 `Y`, `N`,
+   선 숨기기 `L`, 이동 `←` `→`입니다.
+4. 원하는 만큼 한 뒤 **결과 파일 받기**를 눌러 받은 JSON 파일을 부탁한 사람에게
+   보냅니다. 중간에 보내고 나중에 더 보내도 됩니다. 진행 상황은 그 브라우저에만
+   저장됩니다.
 
-### 검수자 작업 (도엽 하나에 20-40분)
+데스크톱이 가장 편합니다. 휴대폰으로도 확인과 위치 표시는 할 수 있습니다.
 
-1. 받은 폴더의 `<도엽>-review.qgz`를 QGIS 3.22 이상에서 엽니다.
-2. `review_lines`의 분홍 선 6개를 하나씩 봅니다. 선을 클릭해 속성 창에서
-   `target_description`(따라야 할 인쇄 선 설명)을 읽습니다.
-3. 크게 확대해 선이 잉크 가운데를 따라가는지 확인합니다. 하늘색 점선
-   `original_lines`는 처음 초안이며 고칠 수 없습니다. 초록 점은 시작, 빨강 점은 끝입니다.
-4. 어긋난 곳이 있으면 편집을 켜고 Vertex Tool로 꼭짓점을 옮기거나 더하거나 지웁니다.
-   crop마다 선 하나만 둡니다. 선을 나누거나 지우거나 새로 그리지 않습니다.
-5. `reviewer_id`, `review_status`(`approved` 또는 `rejected`), 필요하면
-   `review_note`를 적고 저장합니다.
-6. `.gpkg` 파일 하나만 돌려보냅니다.
-
-`approved`는 설명한 인쇄 선을 처음부터 끝까지 잉크 가운데로 따라간다는 뜻입니다.
-글자에 가려진 구간은 글자를 가로지르는 직선이어도 됩니다. 설명한 선을 이 crop에서
-따라갈 수 없으면 `rejected`로 두고 이유를 적습니다.
-
-### 판정자 작업
-
-`<도엽>-adjudication.qgz`를 엽니다. 선과 검수 필드는 고칠 수 없고
-`adjudicator_id`, `adjudication_status`(`accepted` 또는 `rejected`),
-`adjudication_note`만 적습니다. 검수자가 승인한 선만 채택할 수 있습니다.
-
-### 유지관리자 명령
+### 유지관리자
 
 ```bash
 P=benchmarks/data/public-8x6-template/dataset-plan.json
-python3 -m benchmarks.review_kit export $P hold-03 review OUT_DIR
-python3 -m benchmarks.review_kit import $P returned/hold-03-review.gpkg
-python3 -m benchmarks.review_kit export $P hold-03 adjudication OUT_DIR
-python3 -m benchmarks.review_kit import $P returned/hold-03-adjudication.gpkg
+
+# 확인 페이지 만들기 (main에 push하면 GitHub Pages로도 배포)
+python3 -m benchmarks.review_verdicts site $P OUT_DIR
+
+# 받은 결과 파일 반영 (그대로 review/submissions/에 보관)
+python3 -m benchmarks.review_verdicts import $P archaeotrace-review-*.json
+
+# 상태와 다시 그릴 선 목록
+python3 -m benchmarks.review_verdicts status $P
 ```
 
-QGIS Python이 있으면 export가 `.qgz` 프로젝트도 만듭니다. 없으면
-`python3 -m benchmarks.review_kit project KIT.gpkg`를 QGIS Python으로 따로 실행합니다.
-import는 표준 Python만으로 동작합니다.
+import는 파일을 고치지 않고 내용 해시를 이름으로 `review/submissions/`에 그대로
+저장한 뒤, 저장된 모든 결과로 plan의 annotation과 중심선 metadata를 다시 계산합니다.
+같은 파일을 두 번 넣어도 바뀌는 것이 없습니다. 형식이 틀렸거나 동의가 없거나 crop 밖을
+표시한 결과는 거부하고 아무것도 바꾸지 않습니다. 같은 사람(ORCID, 없으면 대소문자·공백을
+무시한 이름)이 여러 번 답하면 가장 늦은 답만 셉니다. 저장 후 plan 검사와 바뀐 도엽의
+픽셀·중심선 검사를 다시 통과해야만 반영됩니다.
 
-import는 다음을 거부하고 plan을 바꾸지 않습니다: 빠지거나 겹친 선, crop 밖 꼭짓점,
-닫힌 선, 상태 없이 고친 선, 이름 없는 승인, 판정 중 선·검수 필드 수정, 검수자와 같은
-판정자, 승인되지 않은 선의 채택, 내보낸 뒤 plan이 바뀐 kit. 반영하면 중심선 JSON,
-prompt 시작·끝(필요하면 `previous_xy`), 해시, `review-log/<도엽>.json`을 함께 갱신하고
-plan 구조 검사와 해당 도엽의 픽셀·중심선 검사를 다시 통과해야만 저장합니다. 새 검수를
-반영한 crop은 판정이 `pending`으로 돌아갑니다.
+이미 채택된 선과 다시 그려야 할 선은 확인 페이지에 나오지 않습니다. 페이지는 결과를
+반영할 때마다 다시 만들어야 그 상태가 반영됩니다(Pages workflow가 push마다 다시
+만듭니다).
 
-48개가 모두 채택되어도 `publication_ranking_eligible`은 따로 결정해 바꿔야 합니다.
+**다시 그리기.** `status`가 보여 주는 문제 위치를 보고 `drafting/waypoints.json`의
+waypoint를 고쳐 `drafting/draft_references.py`로 다시 만들거나, QGIS에서 직접 고칩니다.
+
+```bash
+python3 -m benchmarks.review_kit export $P cal-02 OUT_DIR   # 선, crop, 표시된 문제 위치
+python3 -m benchmarks.review_kit import $P OUT_DIR/cal-02-redraw/cal-02-redraw.gpkg
+```
+
+QGIS kit은 선의 꼭짓점과 `redraw_note`만 고칠 수 있게 열립니다. import는 바뀐 선의
+중심선 JSON, prompt 시작·끝·`previous_xy`, 해시를 함께 갱신하고 고친 이력을 남깁니다.
+QGIS Python이 있으면 export가 `.qgz` 프로젝트도 만들고, import는 표준 Python만으로
+동작합니다.
+
+48개가 모두 채택되어도 `publication_ranking_eligible`은 따로 결정해 바꿉니다.
 
 ## English
 
-### Why
+### Rules
 
-All 48 centerlines are drafts (`draft_unreviewed`). No ranking of tracing
-methods may be published before two people have checked them. A crop is
-accepted only when a reviewer marks it `approved` and a **different**
-adjudicator marks it `accepted`.
+- A reviewer answers **yes** or **no** for each line and does not edit it.
+- A yes needs three things:
+  1. **Same line:** it follows the described line from start to end and never
+     jumps to a neighbouring line.
+  2. **On the ink:** zoomed in, no stretch clearly leaves the ink. A straight
+     join across a label that hides the line is fine.
+  3. **Start and end:** it starts at the green dot and ends at the red dot,
+     with no stray tail and no break.
+- For a no, the reviewer marks one or more places on the map and picks a
+  reason for each (jumps to another line, leaves the ink, not the described
+  line, wrong start or end, other). "Other" needs a note.
+- Two people answer independently, without seeing each other's answers. A
+  line is accepted **only when two different people said yes to the same
+  geometry and nobody said no.**
+- Any no sends the line to be redrawn. A redrawn line has a new geometry, so
+  earlier answers no longer count and it needs two new yes answers.
+- In the plan the first person is recorded as `reviewer_id` and the second
+  as `adjudicator_id`. The paper can report the agreement between them.
 
-### Roles
-
-- Maintainer: exports one kit per sheet, imports the returned kit into the
-  plan and commits the result.
-- Reviewer: fits each line to the printed line in QGIS and approves or
-  rejects it.
-- Adjudicator: does not edit lines; accepts or rejects each reviewed line. A
-  rejected line goes back to review.
-
-Reviewers and adjudicators are recorded by name or ORCID in the public review
-log; involve only people who agree to that. Do not tune or test a tracing
-method on these crops while reviewing; the `hold-*` sheets are a frozen
+Reviewers' names (and ORCIDs) are recorded in the public repository; the page
+asks for consent before a result can be produced. Reviewers are asked not to
+use the crops to build or tune tracing tools; the `hold-*` sheets are a frozen
 holdout.
 
-### Reviewer steps (20-40 minutes per sheet)
+### Reviewers
 
-1. Open `<sheet>-review.qgz` in QGIS 3.22 or later.
-2. Go through the six magenta lines in `review_lines`. Click one and read
-   `target_description`, which names the printed line to follow.
-3. Zoom in and check that the line runs along the centre of the ink. The
-   dashed cyan `original_lines` layer keeps the first draft and cannot be
-   edited. Green marks the start, red the end.
-4. Where the line leaves the ink, switch on editing and move, add or delete
-   vertices with the Vertex Tool. Keep one line per crop; do not split,
-   delete or redraw it.
-5. Fill in `reviewer_id`, `review_status` (`approved` or `rejected`) and,
-   if useful, `review_note`, then save.
-6. Send back the `.gpkg` file only.
+1. Open the link (a web page). No GitHub account or installation is needed.
+2. Enter your name, agree to the public record and start. ORCID is optional.
+3. Zoom into each line and press **Yes** or **No**. Keys: `Y`, `N`, `L` to
+   hide the line, `←` `→` to move.
+4. Do as many as you like, press **Download result file** and send the JSON
+   file to the person who asked you. A partial file now and a fuller one later
+   is fine. Progress is kept in that browser only.
 
-`approved` means that the line follows the described printed line along the
-centre of its ink from start to end. Where the line is hidden under a label, a
-straight join across the label is acceptable. If the described line cannot be
-followed in the crop, mark it `rejected` and say why.
+A desktop browser is easiest; answering and marking also work on a phone.
 
-### Adjudicator steps
+### Maintainer
 
-Open `<sheet>-adjudication.qgz`. Lines and review fields are read-only; fill
-in `adjudicator_id`, `adjudication_status` (`accepted` or `rejected`) and
-`adjudication_note`. Only a line the reviewer approved can be accepted.
+See the commands in the Korean section. Import stores each result file
+verbatim under `review/submissions/`, named by its content hash, and
+recomputes every plan annotation and centerline status from all stored
+files, so importing the same file twice changes nothing. Files with a wrong
+format, no consent or marks outside the crop are refused and change nothing.
+When the same person (ORCID, or else the name ignoring case and spacing)
+answers more than once, only the latest answer counts. Changes are kept only
+if the plan validator and the asset checks for the affected sheets pass again.
 
-### Maintainer commands
+Accepted lines and lines waiting to be redrawn are left off the review page;
+rebuild the page after importing (the Pages workflow does so on every push).
 
-See the Korean section for the commands. Export also writes the `.qgz`
-project when the QGIS Python bindings are importable; otherwise run
-`python3 -m benchmarks.review_kit project KIT.gpkg` with QGIS's Python.
-Import needs only the standard library.
-
-Import refuses, without changing the plan: missing or duplicate lines,
-vertices outside the crop, closed lines, edited lines without a status,
-approvals without a name, edits to lines or review fields during
-adjudication, an adjudicator who is also the reviewer, acceptance of a line
-that was not approved, and kits exported before the plan last changed. When
-it applies a kit it updates the centerline JSON, the prompt start and end
-(and `previous_xy`), the hashes and `review-log/<sheet>.json` together, and
-writes them only if the plan validator and the pixel and centerline checks for
-that sheet pass again. A crop with a new review goes back to `pending`
-adjudication.
+**Redrawing.** Use the marks listed by `status`, then either adjust the
+waypoints in `drafting/waypoints.json` and rebuild with
+`drafting/draft_references.py`, or edit the line in QGIS with the redraw kit.
+The kit opens with only the line vertices and `redraw_note` editable. Import
+updates the centerline JSON, the prompt start, end and `previous_xy`, and the
+hashes together, and records the change. Export also writes the `.qgz` project
+when QGIS's Python is available; import needs only the standard library.
 
 Even with all 48 crops accepted, `publication_ranking_eligible` stays a
 separate, explicit decision.

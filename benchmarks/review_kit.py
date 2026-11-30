@@ -1,17 +1,16 @@
-"""QGIS review kits for the public 8-sheet / 48-crop benchmark plan.
+"""QGIS redraw kits for the public 8-sheet / 48-crop benchmark plan.
 
-A kit carries one sheet's six crops to a reviewer or an adjudicator, and
-carries their decisions back into the plan. It is kept out of the plugin:
-nothing here is imported by ArchaeoTrace itself.
+Reviewers only say yes or no to each line (see ``review_verdicts``). When a
+line gets a no, someone redraws it; this kit is one way to do that in QGIS.
+It carries one sheet's lines, crops and the problems reviewers marked, and
+carries edited geometry back into the plan. A redrawn line has a new
+geometry hash, so earlier verdicts no longer count and it goes back to
+review. Nothing here is imported by ArchaeoTrace itself.
 
-Workflow (one sheet at a time)::
+Workflow::
 
-    python3 -m benchmarks.review_kit export PLAN SHEET review OUT_DIR
-    #   reviewer edits the lines in QGIS, sets reviewer_id / review_status
-    python3 -m benchmarks.review_kit import PLAN KIT.gpkg
-
-    python3 -m benchmarks.review_kit export PLAN SHEET adjudication OUT_DIR
-    #   a different person accepts or rejects each reviewed line
+    python3 -m benchmarks.review_kit export PLAN SHEET OUT_DIR
+    #   move, add or delete vertices of the lines to redraw, save
     python3 -m benchmarks.review_kit import PLAN KIT.gpkg
 
 The GeoPackage is written and read with the standard library alone, so the
@@ -28,38 +27,37 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import shutil
 import sqlite3
 import struct
 import sys
-import tempfile
 from typing import Any, Iterable, Mapping, Sequence
 
 from .public_dataset import validate_public_dataset_plan
+from .review_verdicts import (
+    apply as apply_verdicts,
+    derive,
+    json_bytes,
+    previous_point,
+    read_json,
+    sha256_bytes,
+    verify_assets_if_possible,
+    write_all_or_nothing,
+)
 
 
-KIT_SCHEMA_VERSION = "archaeotrace-review-kit/1"
-REVIEW_LOG_SCHEMA_VERSION = "archaeotrace-review-log/1"
-STAGES = ("review", "adjudication")
-REVIEW_STATUSES = ("unreviewed", "approved", "rejected")
-ADJUDICATION_STATUSES = ("pending", "accepted", "rejected")
-LINE_TABLE = "review_lines"
+KIT_SCHEMA_VERSION = "archaeotrace-redraw-kit/1"
+LINE_TABLE = "lines"
 ORIGINAL_TABLE = "original_lines"
+PROBLEM_TABLE = "reported_problems"
 CROP_TABLE = "crop_footprints"
 PROMPT_TABLE = "prompt_points"
 INFO_TABLE = "kit_info"
 UNDEFINED_SRS = -1
-PREVIOUS_POINT_DISTANCE = 15.0
 COORDINATE_DECIMALS = 1
-DRAFT_STATUS = "draft_unreviewed"
-ACCEPTED_STATUS = "adjudicated_accepted"
-DRAFT_USE = "forbidden until independent review and adjudication"
-ACCEPTED_USE = "allowed once every crop of the plan is independently accepted"
 
 
 class ReviewKitError(ValueError):
@@ -69,10 +67,7 @@ class ReviewKitError(ValueError):
 @dataclass(frozen=True)
 class ImportReport:
     sheet_id: str
-    stage: str
-    changed_crops: tuple[str, ...]
-    edited_geometry: tuple[str, ...]
-    log_path: Path
+    redrawn: tuple[str, ...]
 
 
 # ---------------------------------------------------------------------------
@@ -210,6 +205,8 @@ def _add_feature_table(
     rows: Iterable[tuple[Any, Sequence[Any]]],
     description: str,
     stamp: str,
+    *,
+    allow_empty: bool = False,
 ) -> None:
     column_sql = "".join(f", {name} {sql_type}" for name, sql_type in columns)
     connection.execute(
@@ -220,7 +217,7 @@ def _add_feature_table(
     placeholders = ", ".join("?" for _ in range(len(columns) + 1))
     names = ", ".join(["geom", *(name for name, _ in columns)])
     rows = list(rows)
-    if not rows:
+    if not rows and not allow_empty:
         raise ReviewKitError(f"{table} would be empty")
     for coordinates, values in rows:
         for point in _points_of(kind, coordinates):
@@ -233,7 +230,8 @@ def _add_feature_table(
     connection.execute(
         "INSERT INTO gpkg_contents VALUES (?, 'features', ?, ?, ?, ?, ?, ?, ?, ?)",
         (table, table, description, stamp,
-         min(xs), min(ys), max(xs), max(ys), UNDEFINED_SRS),
+         min(xs, default=None), min(ys, default=None), max(xs, default=None), max(ys, default=None),
+         UNDEFINED_SRS),
     )
     connection.execute(
         "INSERT INTO gpkg_geometry_columns VALUES (?, 'geom', ?, ?, 0, 0)",
@@ -258,35 +256,6 @@ def _add_info_table(connection: sqlite3.Connection, info: Mapping[str, str], sta
 
 # ---------------------------------------------------------------------------
 # Plan helpers.
-
-
-def _read_json(path: Path) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ReviewKitError(f"could not read {path}: {exc}") from exc
-
-
-def _json_bytes(value: Any) -> bytes:
-    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-
-
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def _atomic_write(path: Path, data: bytes) -> None:
-    # Replace rather than rewrite in place, so hard-linked copies of the
-    # checked-in tree are never modified through a shared inode.
-    handle, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
-    try:
-        with os.fdopen(handle, "wb") as stream:
-            stream.write(data)
-        os.replace(temporary, path)
-    except BaseException:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
-        raise
 
 
 def _sheet(plan: Mapping[str, Any], sheet_id: str) -> Mapping[str, Any]:
@@ -319,23 +288,6 @@ def to_pixel(crop: Mapping[str, Any], point: Sequence[float]) -> tuple[float, fl
     return (float(point[0]) - x0, -float(point[1]) - y0)
 
 
-def previous_point(points: Sequence[Sequence[float]], width: int, height: int) -> list[float]:
-    """The point 15 px before the start, against the first segment, clamped."""
-
-    (x0, y0) = points[0]
-    for x1, y1 in points[1:]:
-        dx, dy = x1 - x0, y1 - y0
-        norm = math.hypot(dx, dy)
-        if norm > 0:
-            break
-    else:  # pragma: no cover - callers reject zero-length lines first
-        raise ReviewKitError("a line needs positive length")
-    return [
-        min(width - 1, max(0, round(x0 - dx / norm * PREVIOUS_POINT_DISTANCE))),
-        min(height - 1, max(0, round(y0 - dy / norm * PREVIOUS_POINT_DISTANCE))),
-    ]
-
-
 def _clean_text(value: Any) -> str | None:
     if value is None:
         return None
@@ -345,13 +297,8 @@ def _clean_text(value: Any) -> str | None:
 
 def _crop_state(crop: Mapping[str, Any]) -> str:
     return json.dumps(
-        {
-            "ordered_reference_sha256": crop["ordered_reference_sha256"],
-            "annotation": crop["annotation"],
-            "prompt": crop["prompt"],
-        },
+        {"ordered_reference_sha256": crop["ordered_reference_sha256"], "prompt": crop["prompt"]},
         sort_keys=True,
-        ensure_ascii=False,
     )
 
 
@@ -359,82 +306,48 @@ def _crop_state(crop: Mapping[str, Any]) -> str:
 # Export.
 
 
-GUIDE_TEXT = {
-    "review": """ArchaeoTrace public benchmark - review kit {sheet} ({split})
+GUIDE_TEXT = """ArchaeoTrace public benchmark - redraw kit {sheet} ({split})
 ==========================================================
 
 Open {project} in QGIS (3.22 or later). If the project file is missing, add
 {gpkg} and the PNG files in crops/ yourself.
 
-For each of the six magenta lines in the layer "review_lines":
+Orange points in "reported_problems" are the places reviewers marked, with
+their reason. The dashed cyan layer "original_lines" keeps each line as it
+was and cannot be edited.
 
-1. Read target_description in the feature form. It says which printed line
-   the reference must follow.
-2. Compare the line with the printed ink at a close zoom. The dashed cyan
-   layer "original_lines" keeps the draft for comparison and cannot be edited.
-3. If the line leaves the ink, switch on editing and move, add or delete
-   vertices with the Vertex Tool. Keep one line per crop; do not split it, do
-   not delete the feature and do not draw a second one. The first vertex is
-   the start and the last the end of the prompt.
-4. Set reviewer_id (your name or ORCID), review_status (approved or
-   rejected) and, if useful, review_note.
-5. Save the edits and send back {gpkg} only.
+1. Read target_description in the feature form of the magenta line.
+2. Switch on editing for "lines" and move, add or delete vertices with the
+   Vertex Tool until the line follows the centre of the described ink. Keep
+   one line per crop; do not split it, delete it or draw a second one. The
+   first vertex is the start and the last the end.
+3. Optionally explain the change in redraw_note, save, and return {gpkg}.
 
-"approved" means the line follows the described printed line, centred on the
-ink, along its whole length. Where the line is hidden under a label, a straight
-join across the label is acceptable. Use "rejected" if the described line
-cannot be followed in this crop; explain why in review_note.
-
-Do not tune or test any tracing method on these crops while reviewing.
-""",
-    "adjudication": """ArchaeoTrace public benchmark - adjudication kit {sheet} ({split})
-================================================================
-
-Open {project} in QGIS (3.22 or later). You must not be the reviewer of these
-crops.
-
-For each of the six lines in "review_lines":
-
-1. Read target_description, reviewer_id, review_status and review_note.
-2. Check the line against the printed ink. "original_lines" shows the
-   earlier draft.
-3. Set adjudicator_id (your name or ORCID), adjudication_status (accepted or
-   rejected) and, if useful, adjudication_note.
-
-Do not edit the geometry or the review fields. If a line needs a change,
-reject it and say what is wrong; it goes back to review. A line can be
-accepted only if the reviewer approved it.
-
-Save and send back {gpkg} only.
-""",
-}
+Edit only the lines that need it. An edited line loses its earlier verdicts
+and is reviewed again by two people.
+"""
 
 
 def export_kit(
     plan_path: str | Path,
     sheet_id: str,
-    stage: str,
     out_dir: str | Path,
     *,
     now: datetime | None = None,
     qgis_project: bool | None = None,
 ) -> Path:
-    """Write a review or adjudication kit for one sheet; return the GeoPackage path."""
+    """Write a redraw kit for one sheet; return the GeoPackage path."""
 
-    if stage not in STAGES:
-        raise ReviewKitError(f"stage must be one of {STAGES}")
     plan_path = Path(plan_path).resolve()
     validate_public_dataset_plan(plan_path)
     root = plan_path.parent
-    plan = _read_json(plan_path)
+    plan = read_json(plan_path)
     sheet = _sheet(plan, sheet_id)
     crops = _staged_crops(sheet)
-    if stage == "adjudication":
-        waiting = [crop["id"] for crop in crops if crop["annotation"]["review_status"] == "unreviewed"]
-        if waiting:
-            raise ReviewKitError(f"these crops have not been reviewed yet: {waiting}")
+    _, summary = derive(plan_path)
+    reviews = {item.crop_id: item for item in summary}
 
-    name = f"{sheet_id}-{stage}"
+    name = f"{sheet_id}-redraw"
     kit_dir = Path(out_dir).resolve() / name
     if kit_dir.exists():
         raise ReviewKitError(f"{kit_dir} already exists")
@@ -445,9 +358,9 @@ def export_kit(
     originals = []
     footprints = []
     prompts = []
+    problems = []
     info = {
         "schema_version": KIT_SCHEMA_VERSION,
-        "stage": stage,
         "sheet_id": sheet_id,
         "split": sheet["split"],
         "dataset_id": plan["dataset_id"],
@@ -457,16 +370,13 @@ def export_kit(
     for crop in crops:
         crop_id = crop["id"]
         x0, y0, width, height = _origin(crop)
-        reference = _read_json(root / crop["ordered_reference"])
+        reference = read_json(root / crop["ordered_reference"])
         points = reference["paths"][0]["points"]
         geometry = [to_map(crop, p) for p in points]
-        annotation = crop["annotation"]
-        description = reference.get("metadata", {}).get("target_description") or crop.get("notes") or ""
-        lines.append((geometry, (
-            crop_id, crop["slot"], crop["difficulty_stratum"], description,
-            annotation["reviewer_id"], annotation["review_status"], None,
-            annotation["adjudicator_id"], annotation["adjudication_status"], None,
-        )))
+        description = (reference.get("metadata") or {}).get("target_description") or crop.get("notes") or ""
+        review = reviews[crop_id]
+        lines.append((geometry, (crop_id, crop["slot"], crop["difficulty_stratum"], description,
+                                 review.state, None)))
         originals.append((geometry, (crop_id,)))
         footprints.append(([[
             (x0 - 0.5, -(y0 - 0.5)), (x0 + width - 0.5, -(y0 - 0.5)),
@@ -477,9 +387,11 @@ def export_kit(
             value = crop["prompt"].get(f"{role}_xy")
             if value is not None:
                 prompts.append((to_map(crop, value), (crop_id, role)))
+        for problem in review.problems:
+            problems.append((to_map(crop, (problem["x"], problem["y"])),
+                             (crop_id, problem["reason"], problem["by"], problem.get("note"))))
         info[f"crop:{crop_id}"] = _crop_state(crop)
-        image = root / crop["image"]
-        shutil.copyfile(image, kit_dir / "crops" / f"{crop_id}.png")
+        shutil.copyfile(root / crop["image"], kit_dir / "crops" / f"{crop_id}.png")
         # World file: pixel size 1, y flipped, upper-left pixel centre at (x0, -y0).
         (kit_dir / "crops" / f"{crop_id}.pgw").write_text(
             f"1\n0\n0\n-1\n{x0}\n{-y0}\n", encoding="utf-8"
@@ -494,15 +406,15 @@ def export_kit(
         _add_feature_table(connection, PROMPT_TABLE, "POINT",
                            [("crop_id", "TEXT"), ("role", "TEXT")],
                            prompts, "Prompt points at export (read only)", stamp)
+        _add_feature_table(connection, PROBLEM_TABLE, "POINT",
+                           [("crop_id", "TEXT"), ("reason", "TEXT"), ("reported_by", "TEXT"), ("note", "TEXT")],
+                           problems, "Problems reviewers marked (read only)", stamp, allow_empty=True)
         _add_feature_table(connection, ORIGINAL_TABLE, "LINESTRING",
                            [("crop_id", "TEXT")], originals, "Lines at export (read only)", stamp)
         _add_feature_table(connection, LINE_TABLE, "LINESTRING", [
             ("crop_id", "TEXT"), ("slot", "INTEGER"), ("stratum", "TEXT"),
-            ("target_description", "TEXT"),
-            ("reviewer_id", "TEXT"), ("review_status", "TEXT"), ("review_note", "TEXT"),
-            ("adjudicator_id", "TEXT"), ("adjudication_status", "TEXT"),
-            ("adjudication_note", "TEXT"),
-        ], lines, f"Lines to {stage}", stamp)
+            ("target_description", "TEXT"), ("review_state", "TEXT"), ("redraw_note", "TEXT"),
+        ], lines, "Lines to redraw", stamp)
         _add_info_table(connection, info, stamp)
         connection.commit()
     finally:
@@ -510,7 +422,7 @@ def export_kit(
 
     project = f"{name}.qgz"
     (kit_dir / "README.txt").write_text(
-        GUIDE_TEXT[stage].format(sheet=sheet_id, split=sheet["split"], project=project, gpkg=gpkg.name),
+        GUIDE_TEXT.format(sheet=sheet_id, split=sheet["split"], project=project, gpkg=gpkg.name),
         encoding="utf-8",
     )
     if qgis_project or (qgis_project is None and _qgis_available()):
@@ -569,7 +481,6 @@ def _write_qgis_project(gpkg_path: Path) -> Path:
     from qgis.core import (
         QgsCategorizedSymbolRenderer,
         QgsCoordinateReferenceSystem,
-        QgsEditorWidgetSetup,
         QgsFillSymbol,
         QgsLineSymbol,
         QgsMarkerSymbol,
@@ -589,12 +500,11 @@ def _write_qgis_project(gpkg_path: Path) -> Path:
         info = dict(connection.execute(f"SELECT key, value FROM {INFO_TABLE}"))
     finally:
         connection.close()
-    stage = info["stage"]
     project = QgsProject()
     project.setFileName(str(kit_dir / f"{gpkg_path.stem}.qgz"))
     project.writeEntryBool("Paths", "/Absolute", False)
     project.setCrs(QgsCoordinateReferenceSystem())
-    project.setTitle(f"ArchaeoTrace {stage} kit {info['sheet_id']}")
+    project.setTitle(f"ArchaeoTrace redraw kit {info['sheet_id']}")
 
     root = project.layerTreeRoot()
     raster_group = root.addGroup("Crops")
@@ -653,30 +563,36 @@ def _write_qgis_project(gpkg_path: Path) -> Path:
     prompts.setRenderer(QgsCategorizedSymbolRenderer("role", categories))
     prompts.setReadOnly(True)
 
+    problems = vector(PROBLEM_TABLE, PROBLEM_TABLE)
+    problems.renderer().setSymbol(QgsMarkerSymbol.createSimple(
+        {"name": "circle", "color": "232,89,12,230", "outline_color": "255,255,255,255", "size": "3.6"}))
+    problem_label = QgsPalLayerSettings()
+    problem_label.fieldName = "reason"
+    problem_label.placement = _qgis_enum(QgsPalLayerSettings, "OverPoint", "LabelPlacement", "OverPoint")
+    problem_label.quadOffset = _qgis_enum(
+        QgsPalLayerSettings, "QuadrantAboveRight", "LabelQuadrantPosition", "AboveRight")
+    problem_format = problem_label.format()
+    problem_buffer = problem_format.buffer()
+    problem_buffer.setEnabled(True)
+    problem_format.setBuffer(problem_buffer)
+    problem_label.setFormat(problem_format)
+    problems.setLabeling(QgsVectorLayerSimpleLabeling(problem_label))
+    problems.setLabelsEnabled(True)
+    problems.setReadOnly(True)
+
     lines = vector(LINE_TABLE, LINE_TABLE)
     lines.renderer().setSymbol(QgsLineSymbol.createSimple(
         {"line_color": "255,0,255,230", "line_width": "0.5"}))
-    value_maps = {
-        "review_status": REVIEW_STATUSES,
-        "adjudication_status": ADJUDICATION_STATUSES,
-    }
-    for field, values in value_maps.items():
-        index = lines.fields().indexOf(field)
-        lines.setEditorWidgetSetup(index, QgsEditorWidgetSetup(
-            "ValueMap", {"map": [{value: value} for value in values]}))
-    editable = {
-        "review": {"reviewer_id", "review_status", "review_note"},
-        "adjudication": {"adjudicator_id", "adjudication_status", "adjudication_note"},
-    }[stage]
     form = lines.editFormConfig()
     for index, field in enumerate(lines.fields()):
-        form.setReadOnly(index, field.name() not in editable)
+        form.setReadOnly(index, field.name() != "redraw_note")
     lines.setEditFormConfig(form)
     lines.setDisplayExpression("crop_id || ' - ' || stratum")
 
-    for layer in (lines, prompts, originals, footprints):
+    ordered = (problems, lines, prompts, originals, footprints)
+    for layer in ordered:
         project.addMapLayer(layer, False)
-    for position, layer in enumerate((lines, prompts, originals, footprints)):
+    for position, layer in enumerate(ordered):
         root.insertLayer(position, layer)
     info_layer = vector(INFO_TABLE, INFO_TABLE)
     info_layer.setReadOnly(True)
@@ -716,13 +632,12 @@ def _read_kit(gpkg: Path) -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
                 "SELECT column_name FROM gpkg_geometry_columns WHERE table_name = ?", (LINE_TABLE,)
             ).fetchone()
         except sqlite3.Error as exc:
-            raise ReviewKitError(f"{gpkg.name} is not an ArchaeoTrace review kit: {exc}") from exc
+            raise ReviewKitError(f"{gpkg.name} is not an ArchaeoTrace redraw kit: {exc}") from exc
         if info.get("schema_version") != KIT_SCHEMA_VERSION:
             raise ReviewKitError(f"{gpkg.name} is not a {KIT_SCHEMA_VERSION} kit")
         if geometry_column is None:
             raise ReviewKitError(f"{gpkg.name} has no {LINE_TABLE} geometry column")
-        wanted = ["crop_id", "reviewer_id", "review_status", "review_note",
-                  "adjudicator_id", "adjudication_status", "adjudication_note"]
+        wanted = ["crop_id", "redraw_note"]
         missing = [name for name in wanted if name not in columns]
         if missing:
             raise ReviewKitError(f"{LINE_TABLE} lost these fields: {missing}")
@@ -772,18 +687,14 @@ def import_kit(
     *,
     now: datetime | None = None,
 ) -> ImportReport:
-    """Apply a returned kit to the plan, its references and the sheet's review log."""
+    """Apply edited lines from a returned kit to the plan and its references."""
 
     plan_path = Path(plan_path).resolve()
     gpkg = Path(gpkg_path).resolve()
     validate_public_dataset_plan(plan_path)
     root = plan_path.parent
-    plan_bytes = plan_path.read_bytes()
-    plan = json.loads(plan_bytes.decode("utf-8"))
+    plan = read_json(plan_path)
     info, features = _read_kit(gpkg)
-    stage = info.get("stage")
-    if stage not in STAGES:
-        raise ReviewKitError(f"{gpkg.name} has an unknown stage {stage!r}")
     sheet = _sheet(plan, info.get("sheet_id", ""))
     crops = {crop["id"]: crop for crop in _staged_crops(sheet)}
     unknown = sorted(set(features) - set(crops))
@@ -794,162 +705,50 @@ def import_kit(
         raise ReviewKitError(f"{gpkg.name} lost the lines of {absent}; restore them before importing")
     stale = [crop_id for crop_id, crop in crops.items() if info.get(f"crop:{crop_id}") != _crop_state(crop)]
     if stale:
-        raise ReviewKitError(
-            f"the plan changed for {stale} after this kit was exported; export a new kit"
-        )
+        raise ReviewKitError(f"the plan changed for {stale} after this kit was exported; export a new kit")
 
     stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     writes: dict[Path, bytes] = {}
-    changed: list[str] = []
-    edited: list[str] = []
-    log_crops = []
+    redrawn: list[str] = []
     for crop_id in sorted(crops):
         crop = crops[crop_id]
-        feature = features[crop_id]
         reference_path = root / crop["ordered_reference"]
-        reference = _read_json(reference_path)
+        reference = read_json(reference_path)
         current = [[float(x), float(y)] for x, y in reference["paths"][0]["points"]]
-        new_points = _pixel_line(crop, feature["points"])
-        geometry_changed = new_points != current
-        annotation = dict(crop["annotation"])
-        reviewer = _clean_text(feature["reviewer_id"])
-        review_status = _clean_text(feature["review_status"]) or "unreviewed"
-        adjudicator = _clean_text(feature["adjudicator_id"])
-        adjudication_status = _clean_text(feature["adjudication_status"]) or "pending"
-        history_entry: dict[str, Any] | None = None
-
-        if stage == "review":
-            if review_status not in REVIEW_STATUSES:
-                raise ReviewKitError(f"{crop_id}: review_status must be one of {REVIEW_STATUSES}")
-            if review_status == "unreviewed":
-                if geometry_changed:
-                    raise ReviewKitError(f"{crop_id}: the line was edited but review_status is still unreviewed")
-                if reviewer is not None:
-                    raise ReviewKitError(f"{crop_id}: reviewer_id is set but review_status is unreviewed")
-                continue
-            if reviewer is None:
-                raise ReviewKitError(f"{crop_id}: reviewer_id is required for review_status {review_status}")
-            if (
-                not geometry_changed
-                and reviewer == annotation["reviewer_id"]
-                and review_status == annotation["review_status"]
-            ):
-                continue
-            annotation = {
-                "reviewer_id": reviewer,
-                "review_status": review_status,
-                "adjudicator_id": None,
-                "adjudication_status": "pending",
-            }
-            history_entry = {"stage": "review", "by": reviewer, "on": stamp,
-                             "status": review_status, "geometry_changed": geometry_changed}
-            note = _clean_text(feature["review_note"])
-            person, status = reviewer, review_status
-        else:
-            if geometry_changed:
-                raise ReviewKitError(
-                    f"{crop_id}: lines cannot be edited during adjudication; reject it and send it back to review"
-                )
-            if reviewer != annotation["reviewer_id"] or review_status != annotation["review_status"]:
-                raise ReviewKitError(f"{crop_id}: the review fields are read-only during adjudication")
-            if adjudication_status not in ADJUDICATION_STATUSES:
-                raise ReviewKitError(
-                    f"{crop_id}: adjudication_status must be one of {ADJUDICATION_STATUSES}"
-                )
-            if adjudication_status == "pending":
-                if adjudicator is not None:
-                    raise ReviewKitError(f"{crop_id}: adjudicator_id is set but adjudication_status is pending")
-                continue
-            if adjudicator is None:
-                raise ReviewKitError(
-                    f"{crop_id}: adjudicator_id is required for adjudication_status {adjudication_status}"
-                )
-            if adjudicator == reviewer:
-                raise ReviewKitError(f"{crop_id}: the adjudicator must be a different person from the reviewer")
-            if adjudication_status == "accepted" and review_status != "approved":
-                raise ReviewKitError(f"{crop_id}: only a line the reviewer approved can be accepted")
-            if (
-                adjudicator == annotation["adjudicator_id"]
-                and adjudication_status == annotation["adjudication_status"]
-            ):
-                continue
-            annotation["adjudicator_id"] = adjudicator
-            annotation["adjudication_status"] = adjudication_status
-            history_entry = {"stage": "adjudication", "by": adjudicator, "on": stamp,
-                             "status": adjudication_status, "geometry_changed": False}
-            note = _clean_text(feature["adjudication_note"])
-            person, status = adjudicator, adjudication_status
-
+        new_points = _pixel_line(crop, features[crop_id]["points"])
+        if new_points == current:
+            continue
+        entry: dict[str, Any] = {"redrawn_on": stamp, "vertex_count": len(new_points), "kit": gpkg.name}
+        note = _clean_text(features[crop_id]["redraw_note"])
         if note is not None:
-            history_entry["note"] = note
-        accepted = annotation["review_status"] == "approved" and annotation["adjudication_status"] == "accepted"
+            entry["note"] = note
         metadata = dict(reference.get("metadata") or {})
-        metadata["annotation_status"] = ACCEPTED_STATUS if accepted else DRAFT_STATUS
-        metadata["publication_use"] = ACCEPTED_USE if accepted else DRAFT_USE
-        metadata["revision_history"] = [*metadata.get("revision_history", []), history_entry]
+        metadata["revision_history"] = [*metadata.get("revision_history", []), entry]
         reference["metadata"] = metadata
         reference["paths"][0]["points"] = new_points
-        reference_bytes = _json_bytes(reference)
-        writes[reference_path] = reference_bytes
+        data = json_bytes(reference)
+        writes[reference_path] = data
+        crop["ordered_reference_sha256"] = sha256_bytes(data)
+        _, _, width, height = _origin(crop)
+        prompt = dict(crop["prompt"])
+        prompt["start_xy"] = new_points[0]
+        prompt["end_xy"] = new_points[-1]
+        if "previous_xy" in prompt:
+            prompt["previous_xy"] = previous_point(new_points, width, height)
+        crop["prompt"] = prompt
+        redrawn.append(crop_id)
+    if not redrawn:
+        return ImportReport(sheet["id"], ())
+    writes[plan_path] = json_bytes(plan)
 
-        crop["annotation"] = annotation
-        crop["ordered_reference_sha256"] = _sha256(reference_bytes)
-        if geometry_changed:
-            _, _, width, height = _origin(crop)
-            prompt = dict(crop["prompt"])
-            prompt["start_xy"] = new_points[0]
-            prompt["end_xy"] = new_points[-1]
-            if "previous_xy" in prompt:
-                prompt["previous_xy"] = previous_point(new_points, width, height)
-            crop["prompt"] = prompt
-            edited.append(crop_id)
-        changed.append(crop_id)
-        log_crops.append({
-            "crop_id": crop_id, "by": person, "status": status, "note": note,
-            "geometry_changed": geometry_changed, "vertex_count": len(new_points),
-            "ordered_reference_sha256": crop["ordered_reference_sha256"],
-        })
-
-    log_dir = root / "review-log"
-    log_path = log_dir / f"{sheet['id']}.json"
-    if not changed:
-        return ImportReport(sheet["id"], stage, (), (), log_path)
-
-    log = _read_json(log_path) if log_path.exists() else {
-        "schema_version": REVIEW_LOG_SCHEMA_VERSION, "sheet_id": sheet["id"], "events": []}
-    log["events"].append({
-        "stage": stage, "imported_at": stamp, "kit": gpkg.name,
-        "kit_sha256": _sha256(gpkg.read_bytes()), "exported_at": info.get("exported_at"),
-        "crops": log_crops,
-    })
-    log_dir.mkdir(exist_ok=True)
-    writes[plan_path] = _json_bytes(plan)
-    writes[log_path] = _json_bytes(log)
-
-    originals = {path: (path.read_bytes() if path.exists() else None) for path in writes}
-    try:
-        for path, data in writes.items():
-            _atomic_write(path, data)
+    def check():
         validate_public_dataset_plan(plan_path)
-        _verify_assets_if_possible(plan_path, sheet["id"])
-    except Exception:
-        for path, data in originals.items():
-            if data is None:
-                path.unlink(missing_ok=True)
-            else:
-                _atomic_write(path, data)
-        raise
-    return ImportReport(sheet["id"], stage, tuple(changed), tuple(edited), log_path)
+        verify_assets_if_possible(plan_path, [sheet["id"]])
+        # Verdicts were bound to the old geometry; recompute the annotations.
+        apply_verdicts(plan_path)
 
-
-def _verify_assets_if_possible(plan_path: Path, sheet_id: str) -> None:
-    try:
-        import PIL  # noqa: F401
-    except ImportError:  # pragma: no cover - the structural check above still ran
-        return
-    from .public_assets import verify_public_dataset_assets
-
-    verify_public_dataset_assets(plan_path, sheet_ids={sheet_id})
+    write_all_or_nothing(writes, check)
+    return ImportReport(sheet["id"], tuple(redrawn))
 
 
 # ---------------------------------------------------------------------------
@@ -958,22 +757,19 @@ def _verify_assets_if_possible(plan_path: Path, sheet_id: str) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     usage = (
-        "usage: python3 -m benchmarks.review_kit export PLAN SHEET {review,adjudication} OUT_DIR\n"
+        "usage: python3 -m benchmarks.review_kit export PLAN SHEET OUT_DIR\n"
         "       python3 -m benchmarks.review_kit import PLAN KIT.gpkg\n"
         "       python3 -m benchmarks.review_kit project KIT.gpkg"
     )
     try:
-        if len(args) == 5 and args[0] == "export":
-            print(export_kit(args[1], args[2], args[3], args[4]))
+        if len(args) == 4 and args[0] == "export":
+            print(export_kit(args[1], args[2], args[3]))
         elif len(args) == 3 and args[0] == "import":
             report = import_kit(args[1], args[2])
-            if not report.changed_crops:
-                print(f"{report.sheet_id} {report.stage}: nothing to change")
+            if report.redrawn:
+                print(f"{report.sheet_id}: redrew {', '.join(report.redrawn)}; they need two new verdicts")
             else:
-                print(f"{report.sheet_id} {report.stage}: updated {', '.join(report.changed_crops)}")
-                if report.edited_geometry:
-                    print(f"  edited lines: {', '.join(report.edited_geometry)}")
-                print(f"  log: {report.log_path}")
+                print(f"{report.sheet_id}: no line changed")
         elif len(args) == 2 and args[0] == "project":
             print(build_qgis_project(args[1]))
         else:

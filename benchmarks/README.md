@@ -451,33 +451,38 @@ python3 select_usgs.py order htmc-listing-2026-11-29.tsv.gz 4
 Crop positions inside a selected sheet were chosen by eye so that each crop
 holds a line of its assigned stratum; that step is not seeded.
 
-The drafts (all except `cal-01`, which was drafted earlier by hand) start from
-waypoints picked by eye on enlarged views of each crop.
+All 48 drafts start from waypoints picked by eye on enlarged views of each
+crop (the first hand-placed `cal-01` drafts were replaced the same way).
 [`drafting/draft_references.py`](data/public-8x6-template/drafting/draft_references.py)
 joins them with a minimum-cost path over a colour mask of the target ink, so
 each line sits on the printed ink. Masks exist for brown, faint brown, olive,
 brown over woodland tint, brown under a red overprint, blue, pale blue, thin
 blue, double-line water, black line work, and any line darker than its local
 background; black grid, black text and red overprint are never part of a
-brown or blue mask. Stretches hidden under labels are straight joins, and the
+brown or blue mask. A double-line road is centred between its two casings.
+Stretches hidden under labels are straight joins, and the
 waypoints are kept in `drafting/waypoints.json`. No ArchaeoTrace tracing code
 was run. Because the joins are minimum-cost paths, the drafts share an
 assumption with Live-Wire style tracers, which is one more reason they need
 independent review before any ranking. All reference drafts deliberately remain
 `unreviewed`/`pending`, so the whole plan still reports `materialized=false`
-and `publication_ranking_eligible=false`. Review and adjudication are tracked
-in [#6](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/issues/6).
+and `publication_ranking_eligible=false`. Progress is tracked in
+[#6](https://github.com/lzpxilfe/AI-Vectorizer-for-Archaeology/issues/6).
 
-Review and adjudication go through per-sheet QGIS kits
-([guide](../docs/BENCHMARK_REVIEW.md)). `python3 -m benchmarks.review_kit
-export PLAN SHEET review OUT_DIR` writes a GeoPackage with the six lines in
-sheet pixel coordinates, the crop PNGs with world files and, when the QGIS
-Python bindings are available, a ready-styled `.qgz` project whose edit form
-leaves only that stage's fields editable. `python3 -m benchmarks.review_kit
-import PLAN KIT.gpkg` writes the returned lines, prompt endpoints, annotation
-fields and hashes back, appends to `review-log/<sheet>.json`, and keeps the
-change only if the plan validator and the sheet's asset checks pass again.
-The import needs only the standard library.
+Lines are checked by people answering only yes or no
+([guide](../docs/BENCHMARK_REVIEW.md)). `python3 -m benchmarks.review_verdicts
+site PLAN OUT_DIR` builds a static bilingual page (deployed to GitHub Pages on
+push) where a reviewer zooms into each line, answers, marks the place and
+reason for a no, and downloads a JSON result file; no account or install is
+needed. `python3 -m benchmarks.review_verdicts import PLAN FILE.json` stores
+the file verbatim under `review/submissions/` and recomputes every annotation
+from all stored files: a line is accepted when two different people said yes
+to the same geometry (bound by a hash of its points) and nobody said no. A no
+sends the line to be redrawn, either through `drafting/` or with the QGIS
+redraw kit (`python3 -m benchmarks.review_kit export PLAN SHEET OUT_DIR`, then
+`import PLAN KIT.gpkg`); a redrawn line starts again with no verdicts. Both
+imports keep a change only if the plan validator and the affected sheets'
+asset checks pass again, and need only the standard library.
 
 With Pillow installed, verify that every staged PNG is pixel-for-pixel equal
 to its declared source-raster rectangle and that each draft reference runs from
