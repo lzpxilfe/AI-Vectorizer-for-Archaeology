@@ -75,29 +75,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              164,
-              100
+              72.8,
+              450.3
             ],
             "end_xy": [
-              79,
-              454
+              327.2,
+              447.4
             ],
             "previous_xy": [
-              170,
-              86
+              60,
+              458
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-01.json",
-          "ordered_reference_sha256": "36b235760eccc86db490625938ff9277977c0b3574fa7d8fd0f18591fd3bb7da",
+          "ordered_reference_sha256": "34906dfdadf8a24b03fc2884aeb6c214e24966080669470e985f5a92d17950be",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft contour centerline only; independent review and adjudication are pending."
+          "notes": "Draft of one continuous brown contour that rises round a hollow and drops beside a dotted blue stream at its eastern end; independent review and adjudication are pending."
         },
         {
           "id": "cal-01-crop-02",
@@ -118,25 +118,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              374,
-              6
+              373.8,
+              3.8
             ],
             "end_xy": [
-              6,
-              487
+              104.8,
+              504.4
+            ],
+            "previous_xy": [
+              382,
+              0
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-02.json",
-          "ordered_reference_sha256": "cd641b310c5efa5b6cba3cc3dc5620a9a8706da7c899cc999cf90bd0f3f1ac1e",
+          "ordered_reference_sha256": "21550078977c0ba054fdd6c3d66639fc8ec3ced5cb9355d68c50941e076c5a64",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft center of the thick Platte channel; independent review and adjudication are pending."
+          "notes": "Draft of centre of the thick blue South Platte River channel, which runs against a double-line road for a short stretch; independent review and adjudication are pending."
         },
         {
           "id": "cal-01-crop-03",
@@ -157,29 +161,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              5,
-              24
+              10.8,
+              24.3
             ],
             "end_xy": [
-              508,
-              277
+              507.2,
+              287.4
             ],
             "previous_xy": [
-              1,
-              22
+              0,
+              17
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-03.json",
-          "ordered_reference_sha256": "6e9c7cc123a751372102b7dd66654f6a52ed9110f18217b2c2ddb6de80ccad4d",
+          "ordered_reference_sha256": "480d739173ad9148e491f1bd461bc882659001e1cb3654d80eaa21b464816456",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft faded dash-and-dot creek centerline; independent review and adjudication are pending."
+          "notes": "Draft of faded blue dash-and-dot Third Creek, passing under the letters of its own label; independent review and adjudication are pending."
         },
         {
           "id": "cal-01-crop-04",
@@ -200,25 +204,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              305,
-              6
+              308.0,
+              2.8
             ],
             "end_xy": [
-              75,
-              428
+              106.8,
+              443.4
+            ],
+            "previous_xy": [
+              309,
+              0
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-04.json",
-          "ordered_reference_sha256": "5b7f92d1b1dd3ed79d320ee6af69f8f35e9f62a8d50bdb34ff31731231cea8eb",
+          "ordered_reference_sha256": "d22782f77e5d52080ce42b3395a7e5fb1751ae8974c93ea956feed61cb87de6f",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft blue High Line Ditch centerline; independent review and adjudication are pending."
+          "notes": "Draft of solid blue High Line Ditch from the top edge, through the C of its own label at a junction, to the lower-left; independent review and adjudication are pending."
         },
         {
           "id": "cal-01-crop-05",
@@ -239,29 +247,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              4,
-              202
+              1.8,
+              216.0
             ],
             "end_xy": [
-              507,
-              205
+              509.2,
+              216.0
             ],
             "previous_xy": [
-              1,
-              202
+              0,
+              216
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-05.json",
-          "ordered_reference_sha256": "880515c247e6b5296c0c52443781cd3a94ba89d44b4ed728023a19b3842a8d42",
+          "ordered_reference_sha256": "9e5660f3ba19161213f8c84c7af5c2035d049daf162422f8958a7b845038d16c",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft Scranton railroad centerline through lettering; independent review and adjudication are pending."
+          "notes": "Draft of Scranton railroad: a dark line with cross ticks, straight across the crop just below a double-line road and the railroad's own label, crossing a blue stream and a creek; independent review and adjudication are pending."
         },
         {
           "id": "cal-01-crop-06",
@@ -282,29 +290,29 @@
           "prompt": {
             "schema_version": "archaeotrace-trace-prompt/2",
             "start_xy": [
-              47,
-              5
+              51.0,
+              5.1
             ],
             "end_xy": [
-              510,
-              375
+              497.9,
+              503.4
             ],
             "previous_xy": [
-              36,
-              1
+              51,
+              0
             ],
             "positive_xy": [],
             "negative_xy": []
           },
           "ordered_reference": "references/cal-01-crop-06.json",
-          "ordered_reference_sha256": "352591c9548bef4954df44d0eb3f40bdc57b965aea1615e854fca6744878409a",
+          "ordered_reference_sha256": "1d442a561459477daa0cfac67f9e5738aaefb9f3a4e44f3f3651a25fdcb5a768",
           "annotation": {
             "reviewer_id": null,
             "review_status": "unreviewed",
             "adjudicator_id": null,
             "adjudication_status": "pending"
           },
-          "notes": "Draft road centerline among dense contours; independent review and adjudication are pending."
+          "notes": "Draft of centreline of a dark double-line road that climbs through densely packed parallel contours; independent review and adjudication are pending."
         }
       ]
     },

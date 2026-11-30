@@ -17,11 +17,16 @@ the printed ink instead of on straight segments between clicks:
   ``water`` the filled double-line river band (centre favoured), and
   ``tinted`` brown printed over green woodland tint, ``ridge`` any line
   darker than its local background (black and red excluded). Names joined with ``+``
-  use the union of their masks.
+  use the union of their masks. A name ending in ``@centre`` closes and fills
+  the mask like ``water`` so the path runs between the two casing lines of a
+  double-line road.
   Black grid lines, black text and the red overprint are never in a brown or
   blue mask.
 * A waypoint marked ``"gap"`` is joined to the previous one with a straight
   segment. It is used where the line is hidden under a label.
+* ``"refine": R`` moves each point of the joined line to the centroid of
+  darkness across the line within R px; it centres the line between the two
+  casings of a double-line road.
 * ``row-centroid`` takes, for each image row, the centroid of red-minus-green
   ink within 2 px of the guide; it is used where a pale contour runs against
   a grid line and the colour mask breaks up.
@@ -93,12 +98,13 @@ def smooth_resample(xy, sigma=2.0, step=3.0):
 
 def min_cost_path(rgb, colour, via, exclude=()):
     masks = ink_masks(rgb)
+    centre = colour == "water" or colour.endswith("@centre")
     mask = np.zeros(rgb.shape[:2], bool)
-    for name in colour.split("+"):
+    for name in colour[: -len("@centre")].split("+") if colour.endswith("@centre") else colour.split("+"):
         mask |= masks[name]
     for x0, y0, x1, y1 in exclude:
         mask[y0:y1, x0:x1] = False
-    if colour == "water":
+    if centre:
         mask = ndimage.binary_fill_holes(ndimage.binary_closing(mask, np.ones((3, 3)), iterations=2))
         dist = ndimage.distance_transform_edt(mask)
         cost = np.where(mask, 1.0 + 40.0 / (1.0 + dist) ** 2, 60.0)
@@ -144,6 +150,28 @@ def row_centroid(rgb, guide):
     return xy[::3]
 
 
+def refine_centre(rgb, xy, radius):
+    """Move each point to the darkness centroid across the line, within ``radius`` px.
+
+    Used for double-line roads, where the centroid of both casing lines is the
+    road's centreline.
+    """
+    gray = rgb.astype(float).mean(axis=-1)
+    darkness = np.clip(ndimage.median_filter(gray, size=15) - gray - 20.0, 0.0, None)
+    xy = np.asarray(xy, float)
+    tangent = np.gradient(xy, axis=0)
+    tangent /= np.maximum(np.hypot(tangent[:, 0], tangent[:, 1]), 1e-9)[:, None]
+    normal = np.stack([-tangent[:, 1], tangent[:, 0]], 1)
+    offsets = np.linspace(-radius, radius, 4 * radius + 1)
+    shifted = []
+    for point, n in zip(xy, normal):
+        samples = point[None, :] + offsets[:, None] * n[None, :]
+        weight = ndimage.map_coordinates(darkness, [samples[:, 1], samples[:, 0]], order=1, mode="nearest")
+        shift = float((weight * offsets).sum() / weight.sum()) if weight.sum() > 0 else 0.0
+        shifted.append(point + shift * n)
+    return smooth_resample(shifted)
+
+
 def build():
     specs = json.loads((HERE / "waypoints.json").read_text(encoding="utf-8"))["crops"]
     out = {}
@@ -153,6 +181,8 @@ def build():
             xy = row_centroid(rgb, spec["waypoints"])
         else:
             xy = min_cost_path(rgb, spec["ink"], spec["waypoints"], spec.get("exclude", []))
+            if spec.get("refine"):
+                xy = refine_centre(rgb, xy, spec["refine"])
         out[crop_id] = [[round(float(x), 1), round(float(y), 1)] for x, y in xy]
     return out
 
